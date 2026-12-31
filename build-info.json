@@ -1,0 +1,173 @@
+{
+  "site": "AI IDE 到远程 Linux",
+  "build_date": "2026-12-22",
+  "pages": [
+    "overview",
+    "setup",
+    "local",
+    "remote",
+    "jump",
+    "troubleshoot",
+    "evidence",
+    "delivery",
+    "appendix-1",
+    "appendix-2",
+    "appendix-3",
+    "appendix-4",
+    "appendix-5"
+  ],
+  "files": {
+    "index.html": {
+      "bytes": 139347,
+      "sha256": "e456bf0458b6d960a070ac42959f479a932a7f773e0f364cdc17d3aac3d51fd9"
+    },
+    "css/style.css": {
+      "bytes": 55995,
+      "sha256": "acc2b1825c54d0b160180b91ba5876a06708758d923ac1b6e5e7034277b6f3ac"
+    },
+    "js/app.js": {
+      "bytes": 27908,
+      "sha256": "31cb413f8e8c16d769c030aaf876bba2eee410c5c3e072c4a39623f85e0c8ddb"
+    },
+    "assets/favicon.svg": {
+      "bytes": 343,
+      "sha256": "2be26b589ada41600424af1690a6651c2caa58beb1c1cce1003bf4dd97af066b"
+    },
+    "README.md": {
+      "bytes": 1284,
+      "sha256": "6a48e5c7155b5e97fe0c93f91e2f01363dcfd7945436e48e7eb83b595bd2de38"
+    },
+    "assets/attachments/028d163a1aed9917f01475ce61907e9.png": {
+      "bytes": 67319,
+      "sha256": "d16b55ac761b7ccb3e96a4500e4c99737b62c83734c96de09f91a92827ace5f0"
+    },
+    "assets/attachments/1730448911745.png": {
+      "bytes": 23982,
+      "sha256": "0ab56ef1eba744d44952accc449bc0475b96b95ad2369adc3fa8e00092f1afa5"
+    },
+    "assets/attachments/1730448988554.png": {
+      "bytes": 18396,
+      "sha256": "dd7a865f9f4b81528a90c718418376cac086e5039af43ee0e7d77e83c632a8a5"
+    },
+    "assets/attachments/1730449063191.png": {
+      "bytes": 43101,
+      "sha256": "7bbfaa46125bdc39cc69982b29691523538502a2d58c7c0e023f8d911311e2b3"
+    },
+    "assets/attachments/1730463066749.png": {
+      "bytes": 14447,
+      "sha256": "d404130de5a24b441e3b41955c1bd0ffdf667075594d39a08a01a6665836edf8"
+    },
+    "assets/attachments/1730464318846.png": {
+      "bytes": 24192,
+      "sha256": "ccc79ea347248a21745894b32f6347a544cbb8024ae56feb01bb13e2ae2c0fbb"
+    },
+    "assets/attachments/20231210213115.png": {
+      "bytes": 171240,
+      "sha256": "273d137b27e5484ced8fea8188d7e127038f1fc9b0d2eddb7d089ab7d61846e9"
+    },
+    "assets/attachments/20231210214258.png": {
+      "bytes": 18827,
+      "sha256": "d1e5382cf1457119b517904b526534c3a841ef1c7ed56b49b1db5e64ff1cbcd5"
+    },
+    "assets/attachments/20231210214619.png": {
+      "bytes": 45248,
+      "sha256": "378c861469bb201199ab14b022f79b15ba02db7547bc6486b43361b13a6a5ff0"
+    },
+    "assets/attachments/20231210214942.png": {
+      "bytes": 7651,
+      "sha256": "e1d2a2fcc2fdda37b97c77cd5c65b8cd290ff8d837ff2c8e2e571ae2a5fc2eb7"
+    },
+    "assets/attachments/20231210215030.png": {
+      "bytes": 12976,
+      "sha256": "9f0eac69e96b852b94e2f0f7122da5031bcfac28efd94c7b9da86426e6456156"
+    },
+    "assets/attachments/20231210215055.png": {
+      "bytes": 13673,
+      "sha256": "3baa82b38ed3c301765bbe15dbfcc95e54bd8321677e446e3cc82df9bfb5eda4"
+    },
+    "assets/attachments/20231210215144.png": {
+      "bytes": 72451,
+      "sha256": "71818cb315e0e8d2cdaa9ac317befe6535fd7562979a73a768c5e7c118440bc0"
+    },
+    "assets/attachments/20231210215201.png": {
+      "bytes": 29395,
+      "sha256": "4458a5d4b55932ee9c97b619d04f7f213d2e3dcf6031dfa80d7c2e7ac2b64af4"
+    },
+    "assets/attachments/20231210215257.png": {
+      "bytes": 156705,
+      "sha256": "89265d5d731c7799d04ac732038a70b9e23b439885eab7af9e4244d1d02a6f8f"
+    },
+    "assets/attachments/20231210215758.png": {
+      "bytes": 24889,
+      "sha256": "459d25a9845b017699d21f96e0801d2a6f200b9cd9bcbf5ec1671f740861e7ab"
+    },
+    "assets/attachments/20231210221411.png": {
+      "bytes": 36110,
+      "sha256": "046b91caab61a441a88b7ec89e91fa34a75481b14f62b7e7903d263cfc242a36"
+    },
+    "assets/attachments/20231210224533.png": {
+      "bytes": 168121,
+      "sha256": "d69eab0aa36f4470562ee2910a5b1092d19655f24d38012a22646f5d62f08d13"
+    },
+    "assets/attachments/20231210225216.png": {
+      "bytes": 65985,
+      "sha256": "69855ad267bde8bc8b11fc3fa56504b0d844f13d17ebd235e30deee21f8acd6b"
+    },
+    "assets/attachments/20231210225424.png": {
+      "bytes": 19445,
+      "sha256": "e5fb71b739b6f9b0c73abc06ded702a2b4aa81537985be53ca5a6b1f38bf248d"
+    },
+    "assets/attachments/20231210225845.png": {
+      "bytes": 108869,
+      "sha256": "da631e562f56f6cf209719f976bea28b49497e1d20005312cfa87e5c3eee289f"
+    },
+    "assets/attachments/20231210230108.png": {
+      "bytes": 87145,
+      "sha256": "e169d6da67426124ecdda80a614f82fbab85d5d4917b1c5bb8c94a31dddc6821"
+    },
+    "assets/attachments/20231224200440.png": {
+      "bytes": 94144,
+      "sha256": "44f66cd3bfe1e5680da145f053b9013b2beb923e92cc10266897c2bbc94a6b6e"
+    },
+    "assets/attachments/20241101152412.png": {
+      "bytes": 22372,
+      "sha256": "d7864d32e8f8940650b32b17e5fbfb3be80db2cad7cf77da4805aa3d56011aa7"
+    },
+    "assets/attachments/20241101160634.png": {
+      "bytes": 78762,
+      "sha256": "72d4efdc2a43c0343aac43d7cbc6b0836439625e1df671bfc415014f4428a280"
+    },
+    "assets/attachments/20241101160854.png": {
+      "bytes": 72964,
+      "sha256": "4d273d9de0658e4c48f682eff8d9473985cc5fb14bf9eef0b161f6d6f35bd5c4"
+    },
+    "assets/attachments/20241101161244.png": {
+      "bytes": 60031,
+      "sha256": "1db6a9659c9cdf0cb432e04c99e6bf566c05ec9da9bd5d3f7b18d1b3c03f4dee"
+    },
+    "assets/attachments/20241101194026.png": {
+      "bytes": 55272,
+      "sha256": "610fcd5d30765ad901301e391847b929392d7905a04cb2666d00199c89364fb6"
+    },
+    "assets/attachments/5dd6bf333ff4682df5cac411a532dac.png": {
+      "bytes": 53761,
+      "sha256": "60eb5dc749de28f87efd15c300400e6e05e8f1b50203d70da536018371ab5b4b"
+    },
+    "assets/attachments/67134b29d29ded1a8c27f6c3.png": {
+      "bytes": 46075,
+      "sha256": "02b6e127f1365a6b2563bb78876a3133344d50c5430f460aef100d5afd3e82f2"
+    },
+    "assets/attachments/c7750a6d94d72019f10fea209a4d4aa.png": {
+      "bytes": 48842,
+      "sha256": "8a37f3d5893b515c0ff4a62965fb67e2373be9594203d7049b4827200eb8a790"
+    },
+    "assets/attachments/dcb21a43b1235b6f3608314a23c02d6.png": {
+      "bytes": 47268,
+      "sha256": "2baccc18b5997e88e3c5196c925df8eb26b29cb1d6711b8d4e020419769bb0bd"
+    },
+    "assets/attachments/e8b7c12c6598ebe3fc37e3aa100bbba.png": {
+      "bytes": 61642,
+      "sha256": "dd4b1bc1365f14ea9860e516235d865693410c67405adcc36341ac880ffe74a4"
+    }
+  }
+}

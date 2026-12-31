@@ -1,0 +1,2040 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向零基础读者的 AI IDE 入门与远程 Linux 开发实操手册，包含本地首个项目、SSH、VS Code Remote-SSH、跳板机、排错与试学记录模板。">
+  <meta name="theme-color" content="#10271f">
+  <title>从 AI IDE 到远程 Linux | Datawhale 共建试学演示</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span id="readingBar"></span></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="站点导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span>&gt;_</span>
+        </div>
+        <div>
+          <p class="brand-kicker">EASY-VIBE · STAGE 1</p>
+          <strong>AI IDE 到远程 Linux</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="教程章节">
+        <button class="nav-btn is-active" type="button" data-page="overview">
+          <span class="nav-index">00</span>
+          <span><b>总览与学习地图</b><small>先看清交付目标</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="setup">
+          <span class="nav-index">01</span>
+          <span><b>准备与选择</b><small>两条路线与记录基线</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="local">
+          <span class="nav-index">02</span>
+          <span><b>本地首个项目</b><small>从空目录到可验收页面</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="remote">
+          <span class="nav-index">03</span>
+          <span><b>远程 Linux</b><small>SSH 与 Remote-SSH</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="jump">
+          <span class="nav-index">04</span>
+          <span><b>跳板机</b><small>受限网络下的可选分支</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="troubleshoot">
+          <span class="nav-index">05</span>
+          <span><b>排错台</b><small>现象、证据与修复</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="evidence">
+          <span class="nav-index">06</span>
+          <span><b>试学记录</b><small>卡点台账与 Issue 草稿</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="delivery">
+          <span class="nav-index">07</span>
+          <span><b>发布与交付</b><small>本地验收与 GitHub Pages</small></span>
+        </button>
+        <div class="nav-divider"><span>技术附文</span><small>原稿直排</small></div>
+        <button class="nav-btn" type="button" data-page="appendix-1">
+          <span class="nav-index">附1</span>
+          <span><b>附文1</b><small>Git 版本管理</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="appendix-2">
+          <span class="nav-index">附2</span>
+          <span><b>附文2</b><small>Tabby 与 VS Code 跳板机</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="appendix-3">
+          <span class="nav-index">附3</span>
+          <span><b>附文3</b><small>VS Code 缓存清理</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="appendix-4">
+          <span class="nav-index">附4</span>
+          <span><b>附文4</b><small>VS Code 远程服务器</small></span>
+        </button>
+        <button class="nav-btn" type="button" data-page="appendix-5">
+          <span class="nav-index">附5</span>
+          <span><b>附文5</b><small>服务器作业管理系统</small></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <div>
+          <strong>离线可用</strong>
+          <p>无 CDN、无后端；记录保存在当前浏览器，可随时导出。</p>
+        </div>
+      </div>
+      <p class="sidebar-version">演示构建 · 2026-12-22</p>
+    </aside>
+
+    <button class="sidebar-overlay" id="sidebarOverlay" type="button" aria-label="关闭导航" hidden></button>
+
+    <main class="main" id="mainContent">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-controls="sidebar" aria-expanded="false">
+          <span></span><span></span><span></span>
+          <span class="sr-only">打开导航</span>
+        </button>
+        <div class="topbar-title">
+          <p id="pageEyebrow">学习地图</p>
+          <h2 id="pageTitle">先跑通本地，再延伸到远程 Linux</h2>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill" id="progressPill" aria-live="polite">进度 0 / 30</span>
+          <button class="icon-btn" id="printBtn" type="button" aria-label="打印当前章节" title="打印当前章节">打印</button>
+        </div>
+      </header>
+
+      <div class="page-stage" id="pageStage">
+        <section class="page is-active" data-page="overview">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow-row">
+        <span class="eyebrow">EASY-VIBE · STAGE 1 深化案例</span>
+        <span class="eyebrow eyebrow-accent">试学记录版</span>
+      </div>
+      <h1>先让第一个页面跑起来，<br><em>再把开发环境延伸到远程 Linux。</em></h1>
+      <p class="hero-lead">这是一份面向零基础读者的可复现路线：先在 Windows 上用 AI IDE 完成一个本地静态项目，再沿着 SSH、VS Code Remote-SSH 与跳板机进入远程开发。每一步都回答三个问题：做什么、怎么验收、卡住时留下什么证据。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-go="setup">从准备与选择开始 <span aria-hidden="true">→</span></button>
+        <button class="btn btn-secondary" type="button" data-go="evidence">打开试学记录</button>
+      </div>
+      <div class="hero-meta">
+        <span><b>2</b> 条路线</span>
+        <span><b>8+5</b> 教程与附文</span>
+        <span><b>30</b> 个验收点</span>
+        <span><b>0</b> 个外部运行依赖</span>
+      </div>
+    </div>
+
+    <div class="route-visual" aria-label="学习路线示意图">
+      <div class="visual-head">
+        <span class="visual-dots"><i></i><i></i><i></i></span>
+        <span>learning-route.sh</span>
+        <span class="visual-badge">local-first</span>
+      </div>
+      <div class="visual-body">
+        <div class="route-line">
+          <div class="route-node done"><span>01</span><div><b>本地首个项目</b><small>空目录 → 页面可打开</small></div><i>✓</i></div>
+          <div class="route-connector"></div>
+          <div class="route-node active"><span>02</span><div><b>远程 Linux</b><small>SSH → Remote-SSH</small></div><i>→</i></div>
+          <div class="route-connector muted"></div>
+          <div class="route-node muted"><span>03</span><div><b>证据与反馈</b><small>记录 → 建议 → Issue</small></div><i>·</i></div>
+        </div>
+        <div class="mini-terminal" aria-hidden="true">
+          <p><span>$</span> whoami</p>
+          <p class="terminal-output">first-time-builder</p>
+          <p><span>$</span> open index.html</p>
+          <p class="terminal-output success">✓ local project ready</p>
+          <p><span>$</span> ssh lab-server</p>
+          <p class="terminal-output">connected · verify every step</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-heading compact">
+    <div>
+      <span class="section-kicker">核心判断</span>
+      <h2>这个任务要交的不是“一个漂亮网页”</h2>
+    </div>
+    <p>公开选题要求写得很清楚：允许零基础读者复现、每个卡点有证据、建议改法指向具体段落。网站是承载与演示，真正的审核对象是记录质量。</p>
+  </div>
+
+  <div class="outcome-grid">
+    <article class="outcome-card">
+      <span class="outcome-num">01</span>
+      <h3>试学记录</h3>
+      <p>系统与软件版本、每步耗时、实际命令或操作、截图、报错原文和下一步。</p>
+      <span class="tag">主交付</span>
+    </article>
+    <article class="outcome-card">
+      <span class="outcome-num">02</span>
+      <h3>改进建议</h3>
+      <p>问题必须落到具体章节、段落或步骤，说明哪里让新读者停下来，以及怎样改写更可复现。</p>
+      <span class="tag">主交付</span>
+    </article>
+    <article class="outcome-card">
+      <span class="outcome-num">03</span>
+      <h3>Issue 清单</h3>
+      <p>只把已经复现并确认的问题逐条提交到课程仓库，标注 Stage 1 试学；试学阶段不改写正文。</p>
+      <span class="tag">确认后再提</span>
+    </article>
+    <article class="outcome-card accent-card">
+      <span class="outcome-num">04</span>
+      <h3>演示站</h3>
+      <p>把路线、踩坑与记录表单做成可直接打开的交付原型，让审阅者快速看到你的深化方向。</p>
+      <span class="tag">深化展示</span>
+    </article>
+  </div>
+
+  <section class="panel route-picker">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">两条路线</span>
+        <h2>先完成共同基线，再决定是否进入远程分支</h2>
+      </div>
+      <span class="soft-label">建议顺序</span>
+    </div>
+    <div class="route-cards">
+      <article class="route-card">
+        <div class="route-card-top">
+          <span class="route-label">路线 A · 所有读者</span>
+          <span class="difficulty easy">零基础</span>
+        </div>
+        <h3>AI IDE 本地首个项目</h3>
+        <p>用一个 AI IDE 在空目录生成小型静态页面，目标是把“安装 → 创建 → 预览 → 验收”跑通，并留下第一份干净环境的耗时与卡点记录。</p>
+        <ul class="check-list plain">
+          <li>空目录与清晰提示词</li>
+          <li>页面能直接打开</li>
+          <li>文件结构与刷新验证</li>
+        </ul>
+        <button class="text-link" type="button" data-go="local">进入本地路线 <span>→</span></button>
+      </article>
+      <article class="route-card route-card-dark">
+        <div class="route-card-top">
+          <span class="route-label">路线 B · 深化方向</span>
+          <span class="difficulty advanced">需服务器</span>
+        </div>
+        <h3>远程 Linux 开发工作流</h3>
+        <p>从普通 SSH 登录开始，补齐密钥、Remote-SSH、本地/远程扩展差异、跳板机和常见网络故障。适合本来就明确需要远程服务器的开发者。</p>
+        <ul class="check-list plain">
+          <li>SSH 与免密登录</li>
+          <li>VS Code Remote-SSH</li>
+          <li>跳板机与证据链</li>
+        </ul>
+        <button class="text-link light" type="button" data-go="remote">进入远程路线 <span>→</span></button>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel source-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">边界与来源</span>
+        <h2>哪些是已知要求，哪些是本演示的深化</h2>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <div>
+        <h3>已达成的依据</h3>
+        <p>Datawhale 公开选题页给出了交付物与验收标准；聊天记录允许把 Cursor 视为零基础主线而非唯一工具；示例站证明了纯前端原型的可行性。</p>
+        <div class="link-row">
+          <a class="text-link" href="https://contributor.datawhale.cn/community?topic=1585" target="_blank" rel="noreferrer">查看选题页 <span>↗</span></a>
+          <a class="text-link" href="https://1106323919-rgb.github.io/research-website/" target="_blank" rel="noreferrer">查看示例站 <span>↗</span></a>
+          <a class="text-link" href="https://datawhalechina.github.io/easy-vibe/zh-cn/stage-1/introduction-to-ai-ide/" target="_blank" rel="noreferrer">查看对应章节 <span>↗</span></a>
+        </div>
+      </div>
+      <div class="boundary-box">
+        <h3>本演示不会替你声称</h3>
+        <p>站点没有伪造“我在某台干净电脑上耗时多少”的实测成绩；示例记录均标注为示例。真正提交前，仍应在你的目标环境中复现并替换版本、耗时、截图和报错原文。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel appendix-index">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">技术附文</span>
+        <h2>五篇原始 Markdown 技术文稿</h2>
+      </div>
+      <span class="soft-label">附文1–附文5 · 原文渲染</span>
+    </div>
+    <p class="appendix-index-lead">以下五篇来自随附技术文稿。正文按 CommonMark 规则直接渲染，不对标题、句子、代码、链接文字或图片说明做改写；外部图片已镜像到本地，断网也能阅读。</p>
+    <div class="appendix-card-grid">
+      <button class="appendix-card" type="button" data-go="appendix-1">
+        <span>附文1</span>
+        <b>代码版本管理系统Git介绍与应用实例</b>
+        <small>Git 原理、常用指令、分支合并与完整实例</small>
+        <i aria-hidden="true">→</i>
+      </button>
+      <button class="appendix-card" type="button" data-go="appendix-2">
+        <span>附文2</span>
+        <b>tabby和vscode配置跳板机登录</b>
+        <small>Tabby Jump Host 与 SSH ProxyCommand 图文步骤</small>
+        <i aria-hidden="true">→</i>
+      </button>
+      <button class="appendix-card" type="button" data-go="appendix-3">
+        <span>附文3</span>
+        <b>VS Code缓存清理</b>
+        <small>默认缓存路径、符号链接与 Windows 迁移示例</small>
+        <i aria-hidden="true">→</i>
+      </button>
+      <button class="appendix-card" type="button" data-go="appendix-4">
+        <span>附文4</span>
+        <b>VS Code配置远程服务器插件</b>
+        <small>Remote-SSH 安装、连接、工作目录与远程扩展</small>
+        <i aria-hidden="true">→</i>
+      </button>
+      <button class="appendix-card" type="button" data-go="appendix-5">
+        <span>附文5</span>
+        <b>常见服务器作业管理系统</b>
+        <small>PBS、LSF、Slurm 等系统与节点状态查询</small>
+        <i aria-hidden="true">→</i>
+      </button>
+    </div>
+  </section>
+</section>
+
+<section class="page" data-page="setup">
+  <div class="page-intro">
+    <div>
+      <span class="section-kicker">01 · 准备与选择</span>
+      <h1>先固定基线，再开始操作</h1>
+      <p>零基础试学最常见的记录缺陷不是“没做出来”，而是事后只记得“卡了一会儿”，却忘了系统、版本、原文和截图。开始前先把这些信息写下来。</p>
+    </div>
+    <div class="intro-stamp">
+      <span>建议先做</span>
+      <b>10 分钟</b>
+      <small>只记录，不安装</small>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">路线选择</span>
+        <h2>AI IDE 与远程工具分别解决什么问题</h2>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="decision-table">
+        <thead>
+          <tr>
+            <th>你的目标</th>
+            <th>建议起点</th>
+            <th>需要的条件</th>
+            <th>何时进入下一分支</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>先从零做出网页</b></td>
+            <td>任意一款 AI IDE / AI 编程插件</td>
+            <td>Windows 与浏览器；无需服务器</td>
+            <td>本地页面已能打开、刷新并通过验收</td>
+          </tr>
+          <tr>
+            <td><b>需要在 Linux 上持续开发</b></td>
+            <td>VS Code + Remote-SSH</td>
+            <td>可访问的 Linux 服务器、SSH 与账号</td>
+            <td>SSH 已能登录，再配置编辑器</td>
+          </tr>
+          <tr>
+            <td><b>设备只能经内网主机访问</b></td>
+            <td>SSH 跳板机配置（或 Tabby Jump Host）</td>
+            <td>公网可达的跳板机、目标机的内网地址</td>
+            <td>普通 SSH 失败且网络拓扑已确认</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">
+      <span class="callout-icon">i</span>
+      <div>
+        <strong>为什么本演示把 Cursor 放在本地、把 VS Code Remote-SSH 放在远程深化？</strong>
+        <p>来函把 Cursor 作为零基础本地示例，公开选题则只要求“AI IDE”。你的博客归档已经有一套经过实际使用、可逐条解释的 VS Code 远程路线，因此用于远程分支更容易留下可复现证据。若你的 AI IDE 已经具备远程能力，也可以平行试用，但请单独记录产品、版本和差异，不要混写成同一条步骤。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel baseline-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">记录基线</span>
+        <h2>复制到你的试学记录里</h2>
+      </div>
+      <button class="btn btn-secondary btn-small" type="button" data-copy-target="baselineTemplate">复制模板</button>
+    </div>
+    <pre class="code-block template-code" id="baselineTemplate"><code>试学日期：
+本地系统与版本：
+AI IDE / 插件与版本：
+远程 Linux 系统（如有）：
+SSH 客户端版本：
+网络环境：家庭 / 校园网 / VPN / 跳板机
+证据保存目录：
+目标项目与验收标准：</code></pre>
+    <div class="field-note">
+      <span>版本从哪里看</span>
+      <p>优先使用软件内的“关于”页面；终端工具可保留命令输出。不要只写“最新版”。</p>
+    </div>
+  </section>
+
+  <section class="panel benchmark-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">统一基准</span>
+        <h2>两条路线都用同一类小目标验收</h2>
+      </div>
+      <span class="soft-label">可比较</span>
+    </div>
+    <div class="benchmark-grid">
+      <article>
+        <span class="benchmark-index">A</span>
+        <h3>生成一个单页记录板</h3>
+        <p>页面能展示标题、步骤清单和本地保存的记录。重点是“能运行、能打开、能刷新”，而不是堆功能。</p>
+      </article>
+      <article>
+        <span class="benchmark-index">B</span>
+        <h3>在远程环境完成一次最小验证</h3>
+        <p>连接后确认当前目录与主机名，创建一个测试文件并运行一条只依赖系统自带工具的命令。</p>
+      </article>
+      <article>
+        <span class="benchmark-index">C</span>
+        <h3>留下可复查的证据</h3>
+        <p>每一步至少能回答：我运行了什么、看到了什么、期待什么、下一步是什么。截图和文本输出相互补充。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel checklist-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">开始前勾选</span>
+        <h2>基线是否已经建立</h2>
+      </div>
+      <span class="soft-label">保存在本机浏览器</span>
+    </div>
+    <div class="progress-grid">
+      <label class="progress-item"><input type="checkbox" data-progress="setup-os"><span><b>记录本机系统版本</b><small>例如 Windows 11 的版本与架构</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="setup-ide"><span><b>记录 AI IDE 与版本</b><small>包含实际使用的插件</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="setup-route"><span><b>选定今天要走的路线</b><small>本地、远程或两者都要</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="setup-remote"><span><b>确认服务器与账号可用</b><small>仅远程分支需要</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="setup-network"><span><b>记录网络入口</b><small>是否 VPN、校园网或跳板机</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="setup-evidence"><span><b>建立证据目录</b><small>建议：evidence/01-local、02-remote</small></span></label>
+    </div>
+  </section>
+
+  <div class="next-strip">
+    <div>
+      <span>准备好了</span>
+      <strong>先完成共同基线：本地首个项目</strong>
+    </div>
+    <button class="btn btn-primary" type="button" data-go="local">继续到本地项目 <span>→</span></button>
+  </div>
+</section>
+
+<section class="page" data-page="local">
+  <div class="page-intro">
+    <div>
+      <span class="section-kicker">02 · 本地首个项目</span>
+      <h1>从空目录到浏览器里可选中的页面</h1>
+      <p>这一段故意不接服务器。目标是让首次接触 AI IDE 的读者先获得一次完整成功，并把最容易出问题的创建、预览和验收步骤留下记录。</p>
+    </div>
+    <div class="intro-stamp green">
+      <span>建议目标</span>
+      <b>45–60 分钟</b>
+      <small>含安装、记录与截图</small>
+    </div>
+  </div>
+
+  <section class="step-stack">
+    <article class="step-card">
+      <div class="step-number">01</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">准备</span>
+            <h2>创建一个真正为空的本地目录</h2>
+          </div>
+          <span class="time-chip">2 min</span>
+        </div>
+        <p>新建一个空文件夹，名字用英文和连字符，例如 <code>lab-notes-demo</code>。这样文件路径更短，也减少中文空格在不同终端中的差异。</p>
+        <div class="code-head">
+          <span>PowerShell</span>
+          <button class="copy-btn" type="button" data-copy-target="localMkdir">复制</button>
+        </div>
+        <pre class="code-block" id="localMkdir"><code>mkdir lab-notes-demo
+cd lab-notes-demo</code></pre>
+        <div class="expect-row"><span>验收</span><p>终端当前目录切换成功；目录中没有旧项目文件。</p></div>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">02</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">打开工具</span>
+            <h2>在这个目录中打开 AI IDE</h2>
+          </div>
+          <span class="time-chip">5 min</span>
+        </div>
+        <p>在 AI IDE 中选择“打开文件夹”，不要先让工具在桌面或下载目录里随意创建项目。若使用 VS Code，可执行 <code>code .</code>；使用其他 AI IDE 时，以界面中的“打开文件夹”为准。</p>
+        <div class="inline-note"><b>练习记录点</b><span>记录从启动工具到出现 AI 对话框的实际耗时；若要求登录，记录是否卡在验证码、网络或订阅说明。</span></div>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">03</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">提示词</span>
+            <h2>用可验收的要求替代“帮我做个网站”</h2>
+          </div>
+          <span class="time-chip">10 min</span>
+        </div>
+        <p>好的第一次提示词要说明用户、功能、技术边界、验收方式，并限制文件数量。下面的提示词可直接改写使用。</p>
+        <div class="code-head">
+          <span>可直接复制的提示词</span>
+          <button class="copy-btn" type="button" data-copy-target="localPrompt">复制</button>
+        </div>
+        <pre class="code-block prompt-block" id="localPrompt"><code>我是第一次使用 AI IDE 的初学者。请只在当前空目录中创建一个名为“实验记录板”的单页静态网站。
+
+要求：
+1. 只使用 HTML、CSS、JavaScript，不安装依赖，不连接服务器或数据库。
+2. 页面包含标题、任务清单、一个记录输入框和“保存到浏览器”按钮。
+3. 使用本地存储保存至少一条记录，刷新页面后仍能显示。
+4. 适配手机宽度，不使用远程图片、外部字体或 CDN。
+5. 创建完成后，列出生成的文件、如何打开预览，以及你实际完成的验收项。
+
+请先给文件结构，再直接创建文件。不要增加登录、后端、框架或无关功能。</code></pre>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">04</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">第一次运行</span>
+            <h2>先检查文件，再在浏览器里打开</h2>
+          </div>
+          <span class="time-chip">8 min</span>
+        </div>
+        <p>确认 AI 只创建了约定范围内的文件，然后双击 <code>index.html</code>。如果页面样式或脚本没有加载，检查它们是否与 HTML 用相对路径连接。</p>
+        <div class="file-tree" aria-label="建议项目结构">
+          <div class="tree-title">推荐最小结构</div>
+          <p><span>lab-notes-demo/</span><b>当前项目根目录</b></p>
+          <p><span>├─ index.html</span><b>页面入口</b></p>
+          <p><span>├─ css/style.css</span><b>样式</b></p>
+          <p><span>└─ js/app.js</span><b>交互</b></p>
+        </div>
+        <div class="callout warning">
+          <span class="callout-icon">!</span>
+          <div>
+            <strong>不要只看 AI 的完成说明</strong>
+            <p>把页面真的打开，手动点按钮、刷新页面、缩窄窗口。AI 说“已完成”不能替代你的验收证据。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">05</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">验收</span>
+            <h2>用五条结果判断“本站点已完成”</h2>
+          </div>
+          <span class="time-chip">5 min</span>
+        </div>
+        <div class="accept-grid">
+          <div><b>1</b><span>标题与正文中文正常</span></div>
+          <div><b>2</b><span>按钮能新增一条记录</span></div>
+          <div><b>3</b><span>刷新后记录仍在</span></div>
+          <div><b>4</b><span>窄窗口无横向溢出</span></div>
+          <div><b>5</b><span>浏览器控制台无红色错误</span></div>
+          <div class="accepted"><b>6</b><span>已保留截图或录屏</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">06</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">可选：本地服务器</span>
+            <h2>如果双击打开受限，再用 HTTP 预览</h2>
+          </div>
+          <span class="time-chip">3 min</span>
+        </div>
+        <p>纯静态页面通常可以直接打开。只有遇到浏览器策略、相对路径或脚本行为不一致时，才使用本地服务器做对照测试。</p>
+        <div class="code-head">
+          <span>在项目根目录运行</span>
+          <button class="copy-btn" type="button" data-copy-target="localServer">复制</button>
+        </div>
+        <pre class="code-block" id="localServer"><code>python -m http.server 8000</code></pre>
+        <p class="after-code">浏览器打开 <code>http://localhost:8000</code>。测试完成后在终端按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 停止。</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel checklist-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">本地路线验收</span>
+        <h2>完成后再进入远程分支</h2>
+      </div>
+    </div>
+    <div class="progress-grid">
+      <label class="progress-item"><input type="checkbox" data-progress="local-empty"><span><b>在空目录中开始</b><small>没有复用已有项目</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="local-created"><span><b>页面与文件结构符合约定</b><small>没有额外依赖或后端</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="local-open"><span><b>已在浏览器中实际打开</b><small>不是只查看 AI 回答</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="local-storage"><span><b>刷新后本地记录仍存在</b><small>同时记录使用的浏览器</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="local-mobile"><span><b>手机宽度下布局可用</b><small>截取窄屏证据</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="local-evidence"><span><b>耗时与截图已归档</b><small>能说明第一次失败或成功</small></span></label>
+    </div>
+  </section>
+
+  <div class="next-strip">
+    <div>
+      <span>共同基线完成</span>
+      <strong>需要远程 Linux 吗？</strong>
+    </div>
+    <button class="btn btn-primary" type="button" data-go="remote">继续到远程 Linux <span>→</span></button>
+  </div>
+</section>
+
+<section class="page" data-page="remote">
+  <div class="page-intro">
+    <div>
+      <span class="section-kicker">03 · 远程 Linux</span>
+      <h1>先在终端证明能连上，<br>再让编辑器接管</h1>
+      <p>远程开发问题经常被误认为“插件坏了”。正确顺序是先验证 SSH 与网络，再配置 VS Code Remote-SSH。这样每一步都有独立证据，不会把所有失败堆在一个画面上。</p>
+    </div>
+    <div class="intro-stamp orange">
+      <span>深化路线</span>
+      <b>60–90 分钟</b>
+      <small>不含管理员协助时间</small>
+    </div>
+  </div>
+
+  <section class="panel flow-panel">
+    <div class="flow-map" aria-label="远程开发连接路径">
+      <div class="flow-node"><span>01</span><b>Windows 终端</b><small>系统自带 ssh 客户端</small></div>
+      <i>→</i>
+      <div class="flow-node"><span>02</span><b>网络入口</b><small>直连、VPN 或跳板机</small></div>
+      <i>→</i>
+      <div class="flow-node"><span>03</span><b>Linux sshd</b><small>监听端口与账号</small></div>
+      <i>→</i>
+      <div class="flow-node accent"><span>04</span><b>Remote-SSH</b><small>服务器端组件与工作目录</small></div>
+    </div>
+    <div class="callout info">
+      <span class="callout-icon">i</span>
+      <div>
+        <strong>先分层定位</strong>
+        <p>若终端 <code>ssh</code> 都连不上，先不要安装 Remote-SSH 插件；若终端能连上而编辑器失败，再查看编辑器远程日志、服务器端主目录权限、磁盘和网络代理。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step-stack">
+    <article class="step-card">
+      <div class="step-number">01</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">分层检查</span>
+            <h2>确认本地已有 SSH 客户端</h2>
+          </div>
+          <span class="time-chip">2 min</span>
+        </div>
+        <p>Windows 10/11、macOS 和常见 Linux 桌面通常已有 OpenSSH 客户端。版本信息可能输出在标准错误流里，只要终端显示了版本和用法就说明命令存在。</p>
+        <div class="code-head">
+          <span>终端</span>
+          <button class="copy-btn" type="button" data-copy-target="remoteVersion">复制</button>
+        </div>
+        <pre class="code-block" id="remoteVersion"><code>ssh -V</code></pre>
+        <p class="after-code">若提示“找不到命令”，先启用系统自带的 OpenSSH 客户端；不要先安装其他终端或插件。</p>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">02</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">账号与网络</span>
+            <h2>拿到四项最小信息</h2>
+          </div>
+          <span class="time-chip">5 min</span>
+        </div>
+        <div class="info-grid four">
+          <div><b>Host</b><span>服务器域名或 IP</span></div>
+          <div><b>User</b><span>登录用户名</span></div>
+          <div><b>Port</b><span>通常是 22，以管理员为准</span></div>
+          <div><b>Entry</b><span>直连、VPN 或跳板机</span></div>
+        </div>
+        <p>确认服务器上的 <code>sshd</code> 是否运行、监听哪个端口、账号是否允许远程登录。Linux 发行版和托管平台的服务名、防火墙及登录策略不同，不要仅凭一条 <code>systemctl</code> 命令猜测。</p>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">03</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">普通 SSH</span>
+            <h2>先用终端完成一次密码登录</h2>
+          </div>
+          <span class="time-chip">5 min</span>
+        </div>
+        <p>把示例值替换成你的实际值。终端提示输入密码时不会显示星号或字符，这是正常现象。</p>
+        <div class="code-head">
+          <span>终端示例</span>
+          <button class="copy-btn" type="button" data-copy-target="remoteLogin">复制</button>
+        </div>
+        <pre class="code-block" id="remoteLogin"><code>ssh -p 22 alice@203.0.113.10</code></pre>
+        <div class="expect-row"><span>验收</span><p>能看到服务器提示符；执行 <code>hostname</code> 后返回预期主机名。</p></div>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">04</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">免密登录</span>
+            <h2>生成密钥并上传公钥</h2>
+          </div>
+          <span class="time-chip">10 min</span>
+        </div>
+        <p>先在本机生成一对密钥。私钥留在本机，公钥才上传到服务器。已有可用密钥时不要重复覆盖。</p>
+        <div class="code-head">
+          <span>本机终端</span>
+          <button class="copy-btn" type="button" data-copy-target="remoteKeygen">复制</button>
+        </div>
+        <pre class="code-block" id="remoteKeygen"><code>ssh-keygen -t ed25519 -C "lab-notes-demo"</code></pre>
+        <p class="after-code">随后把 <code>~/.ssh/id_ed25519.pub</code> 添加到服务器的 <code>~/.ssh/authorized_keys</code>。Linux、macOS 与 Git Bash 可使用：</p>
+        <div class="code-head">
+          <span>Linux / macOS / Git Bash</span>
+          <button class="copy-btn" type="button" data-copy-target="remoteCopyId">复制</button>
+        </div>
+        <pre class="code-block" id="remoteCopyId"><code>ssh-copy-id -i ~/.ssh/id_ed25519.pub alice@203.0.113.10</code></pre>
+        <div class="callout warning">
+          <span class="callout-icon">!</span>
+          <div>
+            <strong>Windows PowerShell 通常没有 ssh-copy-id</strong>
+            <p>这不是密钥配置失败，而是 Windows 自带 OpenSSH 没有附带该脚本。可改用 Git Bash/WSL，或把公钥内容复制到服务器对应文件。不要把私钥发给任何人，也不要把密钥写进教程或 Issue。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">05</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">可选但推荐</span>
+            <h2>把连接参数写进 SSH 配置</h2>
+          </div>
+          <span class="time-chip">5 min</span>
+        </div>
+        <p>配置文件通常位于本机 <code>%USERPROFILE%\.ssh\config</code>（Windows）或 <code>~/.ssh/config</code>（macOS/Linux）。这样编辑器里只需要选择易记的别名。</p>
+        <div class="code-head">
+          <span>~/.ssh/config</span>
+          <button class="copy-btn" type="button" data-copy-target="remoteConfig">复制</button>
+        </div>
+        <pre class="code-block" id="remoteConfig"><code>Host lab
+    HostName 203.0.113.10
+    User alice
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519</code></pre>
+        <div class="code-head">
+          <span>配置后的终端命令</span>
+          <button class="copy-btn" type="button" data-copy-target="remoteAlias">复制</button>
+        </div>
+        <pre class="code-block" id="remoteAlias"><code>ssh lab</code></pre>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">06</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">编辑器接管</span>
+            <h2>安装 Remote-SSH 并完成首次连接</h2>
+          </div>
+          <span class="time-chip">15–30 min</span>
+        </div>
+        <ol class="numbered-steps">
+          <li><b>在本地扩展市场安装</b> Remote - SSH。通常还会带出编辑配置文件和 Remote Explorer 相关能力。</li>
+          <li><b>在 Remote Explorer 中选择 SSH</b>，添加 <code>alice@203.0.113.10</code> 或配置好的 <code>lab</code>，并选择本机 SSH 配置文件。</li>
+          <li><b>首次连接等待服务器端组件。</b>你的博客在 2023 年记录该下载规模约 175 MB；版本变化后大小可能不同，以进度与日志为准。</li>
+          <li><b>选择一个有权限的工作目录。</b>首次打开时还需要确认是否信任该目录中的作者。</li>
+        </ol>
+        <div class="inline-note"><b>扩展装在哪一端？</b><span>语言服务、调试器与项目工具通常装在远程端；本地 UI、SSH 连接和部分预览类扩展装在本地。安装前先看扩展面板标注的 Local / SSH 位置。</span></div>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="step-number">07</div>
+      <div class="step-content">
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">远程冒烟测试</span>
+            <h2>确认你操作的确实是服务器</h2>
+          </div>
+          <span class="time-chip">3 min</span>
+        </div>
+        <p>在编辑器的远程终端中运行三条只依赖基础系统工具的命令，并把主机名、目录和输出记入试学记录。</p>
+        <div class="code-head">
+          <span>Remote Terminal</span>
+          <button class="copy-btn" type="button" data-copy-target="remoteSmoke">复制</button>
+        </div>
+        <pre class="code-block" id="remoteSmoke"><code>hostname
+pwd
+uname -a</code></pre>
+        <div class="expect-row"><span>验收</span><p>主机名与预期服务器一致；当前路径是你有权写入的项目目录；远程扩展能正常加载。</p></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel checklist-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">远程路线验收</span>
+        <h2>每一步都有独立证据</h2>
+      </div>
+    </div>
+    <div class="progress-grid">
+      <label class="progress-item"><input type="checkbox" data-progress="remote-client"><span><b>本机 ssh 客户端可用</b><small>已记录版本输出</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="remote-login"><span><b>普通 SSH 能登录</b><small>主机名与账号已验证</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="remote-key"><span><b>公钥登录可重复</b><small>未共享私钥或密码</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="remote-extension"><span><b>Remote-SSH 安装成功</b><small>已记录扩展位置</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="remote-folder"><span><b>已打开正确远程目录</b><small>有权限读写</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="remote-smoke"><span><b>远程冒烟测试通过</b><small>主机名、路径与系统输出已留证</small></span></label>
+    </div>
+  </section>
+
+  <div class="next-strip">
+    <div>
+      <span>可选分支</span>
+      <strong>只有普通 SSH 确实无法直达时，再看跳板机</strong>
+    </div>
+    <button class="btn btn-secondary" type="button" data-go="jump">查看跳板机 <span>→</span></button>
+  </div>
+</section>
+
+<section class="page" data-page="jump">
+  <div class="page-intro">
+    <div>
+      <span class="section-kicker">04 · 跳板机与受限网络</span>
+      <h1>这是条件分支，不是每个新读者的必修项</h1>
+      <p>当目标机只有内网地址、离开实验环境就无法直达时，才需要“先登录公网入口，再进入内网主机”。如果普通 SSH 已能访问目标机，直接跳过本章。</p>
+    </div>
+    <div class="intro-stamp purple">
+      <span>条件分支</span>
+      <b>先确认拓扑</b>
+      <small>不要凭报错猜网络结构</small>
+    </div>
+  </div>
+
+  <section class="panel decision-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">先问三个问题</span>
+        <h2>你真的需要跳板机吗</h2>
+      </div>
+    </div>
+    <div class="question-grid">
+      <article>
+        <span>Q1</span>
+        <h3>目标机有可直达入口吗？</h3>
+        <p>若终端 <code>ssh user@host</code> 在正确网络与端口下已经成功，不需要增加代理链。</p>
+      </article>
+      <article>
+        <span>Q2</span>
+        <h3>是否存在另一台已授权的中转主机？</h3>
+        <p>所谓跳板机不是任意一台能连的机器，它需要账号、转发策略和审计许可。</p>
+      </article>
+      <article>
+        <span>Q3</span>
+        <h3>断开位置后会失去哪一段路由？</h3>
+        <p>记录是在家庭网络、校园网还是 VPN 下失败；同一命令在不同网络中的结果不同。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel topology-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">连接拓扑</span>
+        <h2>两段登录可以由 SSH 自动串起来</h2>
+      </div>
+    </div>
+    <div class="jump-diagram" aria-label="跳板机连接拓扑">
+      <div class="jump-node outside"><span>外网</span><b>你的 Windows</b><small>发起 SSH 连接</small></div>
+      <div class="jump-link"><i></i><span>公网可达</span></div>
+      <div class="jump-node gate"><span>中转</span><b>JumpMachine</b><small>gate.example.com</small></div>
+      <div class="jump-link"><i></i><span>内网可达</span></div>
+      <div class="jump-node target"><span>目标</span><b>TargetMachine</b><small>192.168.10.10</small></div>
+    </div>
+    <p class="diagram-caption">在你本机的 SSH 配置中，目标 Host 通过 <code>ProxyCommand</code> 调用跳板机的 Host 别名。</p>
+  </section>
+
+  <section class="panel code-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">VS Code / SSH 配置</span>
+        <h2>把两台主机的角色写清楚</h2>
+      </div>
+      <button class="btn btn-secondary btn-small" type="button" data-copy-target="jumpConfig">复制配置</button>
+    </div>
+    <pre class="code-block" id="jumpConfig"><code>Host JumpMachine
+    HostName gate.example.com
+    User alice
+    Port 22
+
+Host TargetMachine
+    HostName 192.168.10.10
+    User alice
+    Port 22
+    ProxyCommand ssh -W %h:%p JumpMachine</code></pre>
+    <div class="explain-grid">
+      <div><b><code>JumpMachine</code></b><span>这是你定义的易记别名，后续 ProxyCommand 必须完全一致。</span></div>
+      <div><b><code>%h:%p</code></b><span>由 SSH 展开为目标 Host 的地址与端口；不要手动替换成跳板机地址。</span></div>
+      <div><b><code>HostName</code></b><span>目标机使用真正可达的内网 IP 或 DNS，不是显示名称。</span></div>
+      <div><b><code>ProxyCommand</code></b><span>先连接跳板机，再由它转发到目标机。Windows 本机的 <code>ssh</code> 必须可用。</span></div>
+    </div>
+  </section>
+
+  <section class="panel validation-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">验证顺序</span>
+        <h2>先验证别名解析，再验证实际链路</h2>
+      </div>
+    </div>
+    <div class="validation-steps">
+      <article>
+        <span>1</span>
+        <div>
+          <h3>单独验证跳板机</h3>
+          <div class="code-head">
+            <span>终端</span>
+            <button class="copy-btn" type="button" data-copy-target="jumpGateTest">复制</button>
+          </div>
+          <pre class="code-block" id="jumpGateTest"><code>ssh JumpMachine</code></pre>
+        </div>
+      </article>
+      <article>
+        <span>2</span>
+        <div>
+          <h3>检查目标别名最终展开的参数</h3>
+          <div class="code-head">
+            <span>终端</span>
+            <button class="copy-btn" type="button" data-copy-target="jumpExpand">复制</button>
+          </div>
+          <pre class="code-block" id="jumpExpand"><code>ssh -G TargetMachine</code></pre>
+        </div>
+      </article>
+      <article>
+        <span>3</span>
+        <div>
+          <h3>需要定位失败段时输出调试日志</h3>
+          <div class="code-head">
+            <span>终端</span>
+            <button class="copy-btn" type="button" data-copy-target="jumpVerbose">复制</button>
+          </div>
+          <pre class="code-block" id="jumpVerbose"><code>ssh -vvv TargetMachine</code></pre>
+        </div>
+      </article>
+    </div>
+    <div class="callout warning">
+      <span class="callout-icon">!</span>
+      <div>
+        <strong>调试日志不等于可以原样公开</strong>
+        <p>日志可能包含用户名、内网 IP、域名与密钥路径。提供给课程维护者前先脱敏，只保留能说明问题的错误段。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel tabby-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">图形化替代</span>
+        <h2>Tabby 的 Jump Host 适合纯终端用户</h2>
+      </div>
+      <span class="soft-label">来自已有博客实践</span>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>配置方式</h3>
+        <ol class="numbered-steps">
+          <li>先创建并测试公网跳板机的 SSH Profile。</li>
+          <li>再创建内网目标机的 Profile。</li>
+          <li>把连接方式设为 <b>Jump host</b>，并选择刚才的跳板机 Profile。</li>
+          <li>保存后从目标机条目发起连接，确认两段提示符连续出现。</li>
+        </ol>
+      </div>
+      <div class="boundary-box">
+        <h3>它不替代协议诊断</h3>
+        <p>Tabby 能省去手动输入两次登录，但跳板机不可达、账号无权限、内网地址变化时仍会失败。先保留普通 SSH 的最小复现，再判断图形工具是否能改善体验。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel nps-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">反向隧道的边界</span>
+        <h2>没有现成跳板机时，不要直接照搬高风险配置</h2>
+      </div>
+    </div>
+    <p>博客归档记录过基于 NPS 的内网穿透思路：在云服务器运行服务端、在内网主机运行客户端，再把内网 SSH 端口映射出来。这条路线需要你拥有云服务器、理解端口暴露与访问控制，并且教程中的软件版本与安全配置可能已经变化。</p>
+    <div class="boundary-box">
+      <h3>作为试学章节时建议这样处理</h3>
+      <p>只记录“为什么不推荐零基础读者先做”和官方文档入口；涉及公网暴露、vkey、密码或真实内网地址的内容必须脱敏，不要把远程控制权交给未经审计的第三方服务。</p>
+    </div>
+  </section>
+
+  <section class="panel checklist-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">跳板机验收</span>
+        <h2>确认分支确有必要且可复现</h2>
+      </div>
+    </div>
+    <div class="progress-grid">
+      <label class="progress-item"><input type="checkbox" data-progress="jump-needed"><span><b>已确认必须经过跳板机</b><small>普通直连已测试</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="jump-gate"><span><b>跳板机单独可登录</b><small>不依赖目标机配置</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="jump-alias"><span><b>别名与 ProxyCommand 一致</b><small>已检查大小写与空格</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="jump-target"><span><b>目标机通过自动跳转可达</b><small>非手工二次登录</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="jump-sensitive"><span><b>证据已脱敏</b><small>无密码、私钥、vkey 与真实敏感地址</small></span></label>
+    </div>
+  </section>
+
+  <div class="next-strip">
+    <div>
+      <span>连接仍然失败？</span>
+      <strong>把现象放到统一排错路径里</strong>
+    </div>
+    <button class="btn btn-primary" type="button" data-go="troubleshoot">打开排错台 <span>→</span></button>
+  </div>
+</section>
+
+<section class="page" data-page="troubleshoot">
+  <div class="page-intro">
+    <div>
+      <span class="section-kicker">05 · 排错台</span>
+      <h1>不要从“重装”开始，<br>从改变过的最小事实开始</h1>
+      <p>每条故障先找到失败发生在哪一层：本机命令、网络入口、SSH 认证、服务器端环境，还是编辑器的远程组件。下面按现象提供检查入口和必须留下的证据。</p>
+    </div>
+    <div class="intro-stamp">
+      <span>证据优先</span>
+      <b>先复现</b>
+      <small>再搜索、再修改配置</small>
+    </div>
+  </div>
+
+  <section class="panel ladder-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">排查阶梯</span>
+        <h2>从下往上测试，一次只改变一层</h2>
+      </div>
+    </div>
+    <div class="diagnostic-ladder">
+      <div><span>L5</span><b>编辑器体验</b><small>扩展、工作目录、语言服务与插件位置</small></div>
+      <div><span>L4</span><b>Remote-SSH 组件</b><small>主目录权限、磁盘、服务器下载与日志</small></div>
+      <div><span>L3</span><b>SSH 认证</b><small>用户名、密钥、authorized_keys、服务端策略</small></div>
+      <div><span>L2</span><b>目标地址与端口</b><small>HostName、Port、跳板机别名与 ProxyCommand</small></div>
+      <div><span>L1</span><b>网络可达性</b><small>VPN、校园网、内外网隔离、防火墙</small></div>
+      <div class="ladder-base"><span>L0</span><b>本机命令存在</b><small><code>ssh -V</code> 能执行</small></div>
+    </div>
+  </section>
+
+  <section class="panel trouble-panel">
+    <div class="panel-head trouble-head">
+      <div>
+        <span class="section-kicker">按现象定位</span>
+        <h2>常见卡点与记录方法</h2>
+      </div>
+      <div class="filter-chips" role="group" aria-label="筛选故障类型">
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter-chip" type="button" data-filter="windows" aria-pressed="false">Windows</button>
+        <button class="filter-chip" type="button" data-filter="ssh" aria-pressed="false">SSH</button>
+        <button class="filter-chip" type="button" data-filter="network" aria-pressed="false">网络</button>
+        <button class="filter-chip" type="button" data-filter="vscode" aria-pressed="false">VS Code</button>
+        <button class="filter-chip" type="button" data-filter="jump" aria-pressed="false">跳板机</button>
+      </div>
+    </div>
+
+    <div class="trouble-grid" id="troubleGrid">
+      <article class="trouble-card" data-categories="windows ssh">
+        <div class="trouble-top"><span class="severity red">入口受阻</span><small>Windows</small></div>
+        <h3>终端提示“找不到 ssh 命令”</h3>
+        <p class="symptom">命令本身不存在，因此还没有进入网络或认证阶段。</p>
+        <dl>
+          <div><dt>先检查</dt><dd><code>ssh -V</code> 是否可执行；是否在 PowerShell 而不是普通命令提示符中尝试。</dd></div>
+          <div><dt>常见原因</dt><dd>系统没有启用 OpenSSH 客户端，或当前终端的 PATH 不完整。</dd></div>
+          <div><dt>下一步</dt><dd>在系统可选功能中确认 OpenSSH 客户端已安装；记录该界面与版本。</dd></div>
+          <div><dt>留下证据</dt><dd>命令原文、完整报错、系统版本、终端类型。</dd></div>
+        </dl>
+      </article>
+
+      <article class="trouble-card" data-categories="ssh">
+        <div class="trouble-top"><span class="severity amber">认证待查</span><small>SSH</small></div>
+        <h3>输入密码时屏幕没有变化</h3>
+        <p class="symptom">终端不显示字符、圆点或星号，常被误判为键盘失效。</p>
+        <dl>
+          <div><dt>先检查</dt><dd>正常输入后按回车；确认输入法与大小写锁定。</dd></div>
+          <div><dt>常见原因</dt><dd>SSH 密码输入界面默认隐藏回显；密码、用户名或端口不匹配。</dd></div>
+          <div><dt>下一步</dt><dd>若仍失败，保留“Permission denied”完整提示，核对用户名与登录方式。</dd></div>
+          <div><dt>留下证据</dt><dd>脱敏后的命令、服务器认证提示；不要截图密码。</dd></div>
+        </dl>
+      </article>
+
+      <article class="trouble-card" data-categories="network ssh">
+        <div class="trouble-top"><span class="severity red">网络层</span><small>网络 / SSH</small></div>
+        <h3>Connection timed out 或 No route to host</h3>
+        <p class="symptom">连接还没到账号认证，或数据包无法到达目标端口。</p>
+        <dl>
+          <div><dt>先检查</dt><dd>是否处于需要 VPN、校园网或跳板机的网络；地址和端口是否正确。</dd></div>
+          <div><dt>常见原因</dt><dd>VPN 未连、路由范围不一致、防火墙、目标机不在当前网段。</dd></div>
+          <div><dt>下一步</dt><dd>先在同一网络对比一台已知可达主机；若只能经跳板机，转到第 04 章。</dd></div>
+          <div><dt>留下证据</dt><dd>网络类型、脱敏地址、端口、报错原文与失败时间。</dd></div>
+        </dl>
+      </article>
+
+      <article class="trouble-card" data-categories="ssh network">
+        <div class="trouble-top"><span class="severity amber">安全确认</span><small>SSH</small></div>
+        <h3>Host key verification failed</h3>
+        <p class="symptom">本机保存的服务器指纹与当前收到的指纹不一致。</p>
+        <dl>
+          <div><dt>先检查</dt><dd>服务器是否重装、迁移或更换了 SSH 主机密钥；通过可信渠道核对新指纹。</dd></div>
+          <div><dt>常见原因</dt><dd>同一域名/IP 指向了另一台服务器，或本地 known_hosts 过期。</dd></div>
+          <div><dt>下一步</dt><dd>确认服务器身份后再处理旧记录；不要为了“快点连上”永久关闭主机指纹校验。</dd></div>
+          <div><dt>留下证据</dt><dd>告警原文、服务器变更说明、管理员确认方式；隐藏具体指纹也可。</dd></div>
+        </dl>
+      </article>
+
+      <article class="trouble-card" data-categories="vscode ssh">
+        <div class="trouble-top"><span class="severity amber">等待过久</span><small>VS Code</small></div>
+        <h3>首次连接一直停在“正在安装服务器”</h3>
+        <p class="symptom">终端 SSH 已成功，但 Remote-SSH 迟迟没有打开远程工作区。</p>
+        <dl>
+          <div><dt>先检查</dt><dd>远程主目录是否可写、磁盘是否充足、服务器能否访问所需下载源或代理。</dd></div>
+          <div><dt>常见原因</dt><dd>首次下载服务器组件较慢；远程环境无网络、权限或空间不足。</dd></div>
+          <div><dt>下一步</dt><dd>打开 Remote-SSH 输出日志，找到失败的主机、下载地址与权限错误，再决定检查网络或目录。</dd></div>
+          <div><dt>留下证据</dt><dd>开始/结束时间、进度截图、日志中第一处错误、服务器目录权限。</dd></div>
+        </dl>
+      </article>
+
+      <article class="trouble-card" data-categories="vscode">
+        <div class="trouble-top"><span class="severity amber">位置混淆</span><small>VS Code</small></div>
+        <h3>Python、R 或预览扩展“装了却不生效”</h3>
+        <p class="symptom">扩展列表显示已安装，但语言服务只出现在本地窗口，或最终 PDF 无法预览。</p>
+        <dl>
+          <div><dt>先检查</dt><dd>看扩展按钮标的是 Local 还是 SSH: 主机名；确认当前窗口左下角连接位置。</dd></div>
+          <div><dt>常见原因</dt><dd>开发工具应安装在远程端，本地界面或部分预览器应安装在本地端。</dd></div>
+          <div><dt>下一步</dt><dd>在远程窗口重新安装到 SSH 端，再重新加载窗口验证。</dd></div>
+          <div><dt>留下证据</dt><dd>扩展名称与版本、按钮状态截图、当前 Remote 窗口标识。</dd></div>
+        </dl>
+      </article>
+
+      <article class="trouble-card" data-categories="vscode ssh">
+        <div class="trouble-top"><span class="severity amber">环境容量</span><small>VS Code</small></div>
+        <h3>Remote-SSH 运行一段时间后变慢或写文件失败</h3>
+        <p class="symptom">语言服务缓存、扩展目录或远程组件占用了主目录空间。</p>
+        <dl>
+          <div><dt>先检查</dt><dd>服务器端用户主目录剩余空间、缓存路径大小与磁盘配额。</dd></div>
+          <div><dt>常见原因</dt><dd>远程扩展和索引缓存持续增长，或主目录配额很小。</dd></div>
+          <div><dt>下一步</dt><dd>先关闭占用进程、移动可再生成的缓存并验证服务恢复；谨慎使用软链接迁移目录。</dd></div>
+          <div><dt>留下证据</dt><dd>磁盘命令输出、缓存路径与大小、迁移前后的启动结果。</dd></div>
+        </dl>
+      </article>
+
+      <article class="trouble-card" data-categories="jump ssh">
+        <div class="trouble-top"><span class="severity red">配置链断裂</span><small>跳板机</small></div>
+        <h3>跳板机能登录，但目标机失败</h3>
+        <p class="symptom">第一段成功，第二段报错；别名、内网地址或转发权限成为关键。</p>
+        <dl>
+          <div><dt>先检查</dt><dd><code>ProxyCommand</code> 中的别名是否与上方 <code>Host</code> 完全一致；目标 <code>HostName</code> 是否为内网地址。</dd></div>
+          <div><dt>常见原因</dt><dd>大小写或空格差异、目标地址变化、跳板机不允许 TCP 转发。</dd></div>
+          <div><dt>下一步</dt><dd>用 <code>ssh -G TargetMachine</code> 查看展开参数，再用 <code>ssh -vvv</code> 定位失败段。</dd></div>
+          <div><dt>留下证据</dt><dd>脱敏配置片段、第一处错误行、普通 SSH 与跳转 SSH 的结果对比。</dd></div>
+        </dl>
+      </article>
+
+      <article class="trouble-card" data-categories="windows ssh">
+        <div class="trouble-top"><span class="severity amber">服务端分支</span><small>Windows sshd</small></div>
+        <h3>在 Windows 上配置 sshd 时无法启动</h3>
+        <p class="symptom">可选功能安装成功，但服务端提示绝对路径错误，或首次启动没有生成配置。</p>
+        <dl>
+          <div><dt>先检查</dt><dd>是否从绝对路径启动 <code>sshd.exe</code>；管理员配置文件所在目录是否存在模板。</dd></div>
+          <div><dt>常见原因</dt><dd>OpenSSH 服务端入口与普通命令不同；管理员公钥文件位置也与普通用户不同。</dd></div>
+          <div><dt>下一步</dt><dd>依据当前 Windows 与 OpenSSH 文档核对服务注册、配置模板和 administrators_authorized_keys 权限。</dd></div>
+          <div><dt>留下证据</dt><dd>Windows 版本、sshd 版本、绝对路径与配置模板来源；隐藏密钥内容。</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="filter-empty" id="filterEmpty" hidden>当前分类没有匹配的排错卡片。</p>
+  </section>
+
+  <section class="panel record-rule-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">一条合格的卡点记录</span>
+        <h2>“卡了很久”之外，至少还需要这五项</h2>
+      </div>
+    </div>
+    <div class="rule-grid">
+      <div><span>1</span><b>环境</b><small>系统、软件版本、所在网络</small></div>
+      <div><span>2</span><b>操作</b><small>实际命令或点击路径</small></div>
+      <div><span>3</span><b>观察</b><small>报错原文或截图</small></div>
+      <div><span>4</span><b>耗时</b><small>开始、结束与等待时段</small></div>
+      <div><span>5</span><b>建议</b><small>具体章节与改法</small></div>
+    </div>
+  </section>
+
+  <div class="next-strip">
+    <div>
+      <span>把故障变成交付</span>
+      <strong>进入试学记录，新增一条可导出的卡点</strong>
+    </div>
+    <button class="btn btn-primary" type="button" data-go="evidence">打开试学记录 <span>→</span></button>
+  </div>
+</section>
+
+<section class="page" data-page="evidence">
+  <div class="page-intro">
+    <div>
+      <span class="section-kicker">06 · 试学记录</span>
+      <h1>把“卡住了”整理成维护者能复现的问题</h1>
+      <p>这里是一个纯本地的记录工具。首次打开会载入三条示例记录，明确标注为示例；你新增、编辑、导入的记录只保存在当前浏览器，并可随时导出 Markdown 或 JSON。</p>
+    </div>
+    <div class="intro-stamp green">
+      <span>本机存储</span>
+      <b>可导出</b>
+      <small>清理浏览器数据前先备份</small>
+    </div>
+  </div>
+
+  <div class="metric-strip">
+    <article><span>当前记录</span><b id="recordCount">0</b><small>示例 + 你的记录</small></article>
+    <article><span>累计耗时</span><b id="totalMinutes">0 分钟</b><small>仅统计已填写项</small></article>
+    <article><span>建议明确</span><b id="readyCount">0</b><small>含具体改法的记录</small></article>
+    <article><span>存储位置</span><b>当前浏览器</b><small>无云端同步</small></article>
+  </div>
+
+  <section class="panel record-form-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">新增 / 编辑记录</span>
+        <h2>一条记录只描述一个可复现卡点</h2>
+      </div>
+      <span class="soft-label" id="editState">新增模式</span>
+    </div>
+    <form id="recordForm" class="record-form">
+      <input id="recordId" type="hidden">
+      <div class="form-grid">
+        <label class="field">
+          <span>阶段</span>
+          <select id="recordCategory" required>
+            <option value="local">本地首个项目</option>
+            <option value="remote">远程 Linux</option>
+            <option value="jump">跳板机</option>
+            <option value="publish">发布与交付</option>
+          </select>
+        </label>
+        <label class="field field-wide">
+          <span>卡点或任务名称</span>
+          <input id="recordTitle" type="text" required maxlength="120" placeholder="例如：首次连接停在安装服务器组件">
+        </label>
+        <label class="field">
+          <span>耗时（分钟）</span>
+          <input id="recordMinutes" type="number" min="1" max="1440" inputmode="numeric" placeholder="15">
+        </label>
+        <label class="field field-wide">
+          <span>环境与版本</span>
+          <input id="recordEnv" type="text" maxlength="220" placeholder="Windows 11 / VS Code x.y / 服务器 Ubuntu xx.xx">
+        </label>
+        <label class="field field-wide">
+          <span>实际命令或操作</span>
+          <input id="recordCommand" type="text" maxlength="260" placeholder="例如：ssh lab">
+        </label>
+        <label class="field field-full">
+          <span>观察到的结果 / 报错原文</span>
+          <textarea id="recordObserved" rows="3" maxlength="1200" placeholder="保留第一处错误，不要只写“报错了”。"></textarea>
+        </label>
+        <label class="field field-full">
+          <span>原因判断</span>
+          <textarea id="recordCause" rows="2" maxlength="900" placeholder="说明已验证的事实，以及尚未确认的猜测。"></textarea>
+        </label>
+        <label class="field field-full">
+          <span>修复或下一步</span>
+          <textarea id="recordNext" rows="2" maxlength="900" placeholder="写清做了什么，结果怎样。"></textarea>
+        </label>
+        <label class="field field-full">
+          <span>给教程的具体建议</span>
+          <textarea id="recordSuggestion" rows="3" maxlength="1000" placeholder="指向章节/段落，并说明增加什么例子、截图或 Windows 分支。"></textarea>
+        </label>
+        <label class="field field-full">
+          <span>截图或附件路径</span>
+          <input id="recordEvidence" type="text" maxlength="260" placeholder="例如：evidence/remote-01-timeout.png（不要把文件上传到公开仓库）">
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="saveRecordBtn" type="submit">保存记录</button>
+        <button class="btn btn-secondary" id="cancelEditBtn" type="button" hidden>取消编辑</button>
+        <button class="btn btn-ghost" id="restoreSamplesBtn" type="button">恢复示例</button>
+        <span class="form-hint" id="formHint">记录保存在本机浏览器；不会自动上传。</span>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel record-list-panel">
+    <div class="panel-head record-list-head">
+      <div>
+        <span class="section-kicker">记录台账</span>
+        <h2>按原始证据导出，而不是只导出一段总结</h2>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary btn-small" id="exportMarkdownBtn" type="button">导出 Markdown</button>
+        <button class="btn btn-secondary btn-small" id="copyMarkdownBtn" type="button">复制 Markdown</button>
+        <button class="btn btn-secondary btn-small" id="exportJsonBtn" type="button">导出 JSON</button>
+        <button class="btn btn-secondary btn-small" id="importJsonBtn" type="button">导入 JSON</button>
+        <button class="btn btn-ghost btn-small danger-text" id="clearRecordsBtn" type="button">清空</button>
+      </div>
+    </div>
+    <div id="recordList" class="record-list" aria-live="polite"></div>
+  </section>
+
+  <section class="panel issue-builder-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">Issue 草稿</span>
+        <h2>只在问题已复现并确认后提交</h2>
+      </div>
+      <span class="soft-label">标注 Stage 1 试学</span>
+    </div>
+    <div class="issue-controls">
+      <label class="field">
+        <span>选择卡点记录</span>
+        <select id="issueRecord"></select>
+      </label>
+      <label class="field">
+        <span>建议指向的章节 / 锚点</span>
+        <input id="issueChapter" type="text" placeholder="例如：Stage 1 / 掌握 AI 编程工具 / 首次预览段落">
+      </label>
+      <button class="btn btn-primary" id="generateIssueBtn" type="button">生成草稿</button>
+    </div>
+    <div class="issue-preview">
+      <div class="code-head">
+        <span>Markdown</span>
+        <button class="copy-btn" type="button" data-copy-target="issueOutput">复制</button>
+      </div>
+      <pre class="code-block" id="issueOutput"><code>选择一条记录并填写章节位置后，点击“生成草稿”。</code></pre>
+    </div>
+    <div class="callout warning">
+      <span class="callout-icon">!</span>
+      <div>
+        <strong>试学阶段只记录，不直接改写课程正文</strong>
+        <p>公开选题的验收要求是“另一位读者能按记录复现卡点”。不要把推测写成结论，也不要在 Issue 中附密码、私钥、真实内网地址或个人资料。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="next-strip">
+    <div>
+      <span>记录已经成形</span>
+      <strong>最后检查站点与交付包</strong>
+    </div>
+    <button class="btn btn-primary" type="button" data-go="delivery">进入发布与交付 <span>→</span></button>
+  </div>
+</section>
+
+<section class="page" data-page="delivery">
+  <div class="page-intro">
+    <div>
+      <span class="section-kicker">07 · 发布与交付</span>
+      <h1>先把交付包整理清楚，<br>再选择公开链接</h1>
+      <p>静态站点目录可以双击打开，附任务拆解、试学记录模板和 Issue 模板。</p>
+    </div>
+    <div class="intro-stamp orange">
+      <span>最终检查</span>
+    </div>
+  </div>
+
+  <section class="panel preview-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">本地预览</span>
+        <h2>两种方式都能验收</h2>
+      </div>
+    </div>
+    <div class="preview-grid">
+      <article>
+        <span class="method-label">最快</span>
+        <h3>直接打开</h3>
+        <p>文件管理器中双击 <code>site/index.html</code>。适合确认离线样式、导航、清单、记录表单和导出按钮是否可用。</p>
+      </article>
+      <article>
+        <span class="method-label">最接近线上</span>
+        <h3>本地 HTTP 服务</h3>
+        <div class="code-head">
+          <span>在 site/ 目录中运行</span>
+          <button class="copy-btn" type="button" data-copy-target="deliveryServer">复制</button>
+        </div>
+        <pre class="code-block" id="deliveryServer"><code>python -m http.server 8000</code></pre>
+        <p class="after-code">打开 <code>http://localhost:8000</code>，结束后按 <kbd>Ctrl</kbd> + <kbd>C</kbd>。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel pages-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">免费发布</span>
+        <h2>GitHub Pages 配置路径</h2>
+      </div>
+      <a class="text-link" href="https://docs.github.com/pages" target="_blank" rel="noreferrer">GitHub Pages 文档 <span>↗</span></a>
+    </div>
+    <ol class="publish-steps">
+      <li>
+        <span>01</span>
+        <div><b>创建公开仓库</b><p>例如 <code>ai-ide-remote-linux</code>；不要把真实账号、密钥或未授权内部信息上传到公开仓库。</p></div>
+      </li>
+      <li>
+        <span>02</span>
+        <div><b>上传 site/ 内部文件</b><p>仓库根目录应直接出现 <code>index.html</code>。若出现 <code>site/index.html</code>，Pages 会找不到入口。</p></div>
+      </li>
+      <li>
+        <span>03</span>
+        <div><b>打开 Settings → Pages</b><p>Source 选择 <b>Deploy from a branch</b>。</p></div>
+      </li>
+      <li>
+        <span>04</span>
+        <div><b>选择 main 与 / (root)</b><p>保存后等待 GitHub Actions 完成构建。</p></div>
+      </li>
+      <li>
+        <span>05</span>
+        <div><b>打开 Pages 显示的地址</b><p>项目站点通常为 <code>https://用户名.github.io/仓库名/</code>，以设置页实际显示为准。</p></div>
+      </li>
+      <li>
+        <span>06</span>
+        <div><b>做一次线上验收</b><p>依次检查首页、移动端导航、复制按钮、记录保存、刷新持久化与导出下载。</p></div>
+      </li>
+    </ol>
+    <div class="callout info">
+      <span class="callout-icon">i</span>
+      <div>
+        <strong>出现 404 时按顺序检查</strong>
+        <p>构建是否完成 → Pages 分支是否为 <code>main</code> → 文件夹是否为 <code>/ (root)</code> → 仓库根目录是否直接有 <code>index.html</code> → 地址末尾是否漏了项目路径或斜杠。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel checklist-panel">
+    <div class="panel-head">
+      <div>
+        <span class="section-kicker">最终验收</span>
+        <h2>交付前逐项确认</h2>
+      </div>
+      <span class="soft-label">保存在本机浏览器</span>
+    </div>
+    <div class="progress-grid">
+      <label class="progress-item"><input type="checkbox" data-progress="delivery-structure"><span><b>上传目录层级正确</b><small>仓库根目录直接是 index.html</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="delivery-offline"><span><b>离线打开无报错</b><small>不依赖 CDN 与外网资源</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="delivery-mobile"><span><b>手机宽度布局正常</b><small>侧栏、表格、表单不溢出</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="delivery-records"><span><b>示例已替换或明确标注</b><small>不把示例误写成实测</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="delivery-pages"><span><b>Pages 构建成功</b><small>线上地址用无痕窗口复核</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="delivery-package"><span><b>交付说明完整</b><small>含版本、范围、链接与已知限制</small></span></label>
+      <label class="progress-item"><input type="checkbox" data-progress="delivery-safe"><span><b>敏感信息已清理</b><small>无密码、私钥、Token、内部隐私</small></span></label>
+    </div>
+  </section>
+
+  <div class="closing-card">
+    <div>
+      <span class="section-kicker">完成闭环</span>
+      <h2>能复现、有证据、建议具体，才算真正交付</h2>
+      <p>用干净环境完成一次实际试学，替换示例记录并整理已确认的 Issue。</p>
+    </div>
+    <button class="btn btn-light" type="button" data-go="overview">返回总览</button>
+  </div>
+</section>
+
+<section class="page appendix-page" data-page="appendix-1">
+  <div class="appendix-frame">
+    <header class="appendix-provenance">
+      <div>
+        <span class="appendix-number">附文1</span>
+        <div>
+          <strong>Git 版本管理</strong>
+          <p>原稿 Code_version_management_system_Git.md · CommonMark 原文渲染 · 1 张图片已镜像到本地</p>
+        </div>
+      </div>
+      <span class="appendix-source-hash" title="Markdown 原稿 SHA-256">b44ad0a95eaf</span>
+    </header>
+    <article class="appendix-article" data-appendix="1" data-source-file="Code_version_management_system_Git.md" data-source-sha256="b44ad0a95eaf960dee8f0e54ee0fa13860c490c3281695c2840da1ebaeb0bc45">
+<h1 id="appendix-1-section-1">代码版本管理系统Git介绍与应用实例</h1>
+<p>Git是一个开源的分布式版本控制系统，它可以有效、高速地处理从小到大的任何项目。</p>
+<p>本文将从Git的诞生、原理、使用方法、分支与合并功能以及与GitHub的关系等方面对其进行简要介绍。</p>
+<!--more-->
+<h2 id="appendix-1-section-2">零、背景</h2>
+<p>Git的诞生与Linux内核的开发有着密切的关系。最初，Linux的内核开发使用的是一个商业版的版本控制系统BitKeeper，但由于Linux创始人Linus Torvalds与BitKeeper开发公司的理念不合，双方合作终止。Linus Torvalds也是个狠人，既然商业公司的BitKeeper用不了，那就自己用C语言开发一个更好的版本控制系统吧。于是Linus 闭关一个月，写出了 Git，这就是Git的由来。</p>
+<blockquote>
+<p>江湖传说，BitMover 公司 CEO Larry McVoy 与 Linus 曾是好友， Larry 说服 Linus 在内核开发中使用 BitKeeper。而 BitKeeper 在免费使用的许可证中加入很多限制条件，惹恼了内核开发者，最终促使 Linus 开发出了毁灭 BitKeeper 的 Git。</p>
+</blockquote>
+<p>Git的设计目标是速度、简单、强大的分支管理和完整性。Git最初只是为了管理Linux内核代码，但后来逐渐成为最流行的分布式版本控制系统之一，被许多开源和商业项目所采用。</p>
+<h2 id="appendix-1-section-3">一、版本控制系统</h2>
+<p>参考： <a href="https://blog.csdn.net/ZCShouCSDN/article/details/100590313" rel="noopener noreferrer" target="_blank">《版本控制系统（CVS、SVN、BitKeeper、Git ）概念、分类》</a></p>
+<p>在我们的实际开发过程中，经常会有这种需求或问题：</p>
+<ol>
+<li>实际项目开发中，总是需要将源码拷贝多份，以满足不同的需求。例如，每发布一个版本，就需要复制一份来存档当前版本的源码。</li>
+<li>实际项目开发中，基本都是多个人合作完成，在多个人写代码时，就牵扯到代码合并成一份的问题。</li>
+</ol>
+<p>这些就是版本控制系统需要解决的问题。</p>
+<p>目前最常用的版本控制系统是Git，使用Git进行代码托管的网站包括<a href="https://www.github.com" rel="noopener noreferrer" target="_blank">Github</a>、<a href="https://gitee.com" rel="noopener noreferrer" target="_blank">码云Gitee</a>等，此外乌克兰GitLabInc.公司的<a href="https://gitlab.com/users/sign_in" rel="noopener noreferrer" target="_blank">GitLab</a> 可以用于在企业或校园的局域网中部署私有的代码仓库，用于代码托管。</p>
+<h2 id="appendix-1-section-4">二、Git的原理</h2>
+<p>Git与其他常见的版本控制系统（如CVS、SVN等）有很大的不同。Git不是以文件为中心，而是以数据为中心。Git的核心是一个简单的键值对数据库，它可以存储任何类型的内容，包括文件、目录、源代码、图片等。Git把每个文件（或目录）的内容作为一个对象（object）存储在数据库中，并用一个40位的SHA-1哈希值作为对象的唯一标识。Git还有另外一种对象，叫做提交（commit），它记录了一个或多个对象的快照，以及提交的作者、时间、信息和父提交等元数据。通过提交对象，Git可以构建出一个有向无环图（DAG），表示项目的历史版本。</p>
+<p>Git的工作区域分为三个部分：工作目录（working directory）、暂存区（staging area）和本地仓库（local repository）。工作目录是用户编辑文件的地方，暂存区是用户暂存修改的地方，本地仓库是用户保存版本的地方。用户可以通过不同的命令在这三个部分之间移动文件和版本，实现版本控制的功能。</p>
+<h2 id="appendix-1-section-5">三、Git的使用方法和常用指令</h2>
+<p>Git的使用方法可以分为以下几个步骤：</p>
+<ul>
+<li>初始化一个本地仓库或克隆一个远程仓库</li>
+<li>在工作目录中修改或添加文件</li>
+<li>将修改或添加的文件添加到暂存区</li>
+<li>将暂存区的文件提交到本地仓库</li>
+<li>将本地仓库的提交推送到远程仓库或从远程仓库拉取更新</li>
+</ul>
+<p>Git的常用指令如下：</p>
+<ul>
+<li><code>git init</code>：在当前目录下初始化一个空的本地仓库</li>
+<li><code>git clone &lt;url&gt;</code>：从指定的URL克隆一个远程仓库到本地</li>
+<li><code>git status</code>：查看当前工作目录和暂存区的状态，显示有哪些文件被修改或添加</li>
+<li><code>git add &lt;file&gt;</code>：将指定的文件添加到暂存区，如果文件名为.，则表示添加所有文件</li>
+<li><code>git commit -m &lt;message&gt;</code>：将暂存区的文件提交到本地仓库，并附上一条提交信息</li>
+<li><code>git log</code>：查看本地仓库的提交历史，显示每个提交的哈希值、作者、时间和信息</li>
+<li><code>git branch</code>：查看本地仓库的分支，显示有哪些分支，以及当前所在的分支</li>
+<li><code>git branch &lt;name&gt;</code>：创建一个名为<name>的新分支</name></li>
+<li><code>git checkout &lt;name&gt;</code>：切换到名为<name>的分支，如果<name>是一个提交的哈希值，则表示切换到该提交的快照</name></name></li>
+<li><code>git merge &lt;name&gt;</code>：将名为<name>的分支合并到当前分支，如果有冲突，则需要手动解决</name></li>
+<li><code>git push &lt;remote&gt; &lt;branch&gt;</code>：将本地仓库的指定分支推送到指定的远程仓库，如果远程仓库不存在该分支，则会自动创建</li>
+<li><code>git pull &lt;remote&gt; &lt;branch&gt;</code>：将指定的远程仓库的指定分支拉取到本地，并与当前分支合并，如果有冲突，则需要手动解决</li>
+</ul>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231224200440.png" decoding="async" height="842" loading="eager" src="assets/attachments/20231224200440.png" width="719"/></p>
+<p>以上只是Git的一些基本指令，Git还有很多高级功能和选项，可以通过git help <command/>查看具体的用法和说明。</p>
+<h3 id="appendix-1-section-6">3.1、Git的分支与合并</h3>
+<blockquote>
+<p>参考:</p>
+<ul>
+<li><a href="https://deepinout.com/git/git-questions/521_git_what_are_the_differences_between_git_branch_fork_fetch_merge_rebase_and_clone.html" rel="noopener noreferrer" target="_blank">《Git分支（branch）和分叉（fork）的区别》</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/192972614" rel="noopener noreferrer" target="_blank">《这才是真正的 Git——分支合并 - 腾讯技术工程的文章 - 知乎》</a></li>
+</ul>
+</blockquote>
+<p>特别提一下Git的分支与合并功能。分支与合并是Git最强大的特点之一。分支可以让用户在不影响主线（master）的情况下，开发新的功能或修复bug。合并可以让用户将不同分支的修改整合到一起，形成一个统一的版本。</p>
+<p>Git的分支实际上是一个指针，指向某个提交对象。创建分支的代价很低，因为只需要增加一个指针。切换分支的代价也很低，因为只需要改变HEAD的指向。合并分支的代价取决于分支之间的差异，如果差异较小，合并很快；如果差异较大，合并可能需要解决冲突。</p>
+<p>Git 会有很多合并策略，其中常见的是 Fast-forward、Recursive 、Ours、Theirs、Octopus。默认 Git 会自动挑选合适的合并策略，如果用户需要强制指定，使用<code>git merge -s &lt;策略名字&gt;</code>。</p>
+<ul>
+<li>Fast-forward 是最简单的一种合并策略， 是 Git 在合并两个没有分叉的分支时的默认行为，Git 只需要将 master 分支的指向移动到最后一个 commit 节点上即可完成合并。</li>
+<li>Recursive 是 Git 分支合并策略中 <strong>最重要也是最常用的策略</strong> ，是 Git 在合并两个有分叉的分支时的默认行为。其算法可以简单描述为：递归寻找路径最短的唯一共同祖先节点，然后以其为 base 节点进行递归三向合并。</li>
+<li>Ours 和 Theirs 这两种合并策略也是比较简单的，简单来说就是保留双方的历史记录，但完全忽略掉某一方的文件变更。具体来说，Ours 是只采用自己这一方的文件变更而忽略对方的变更，Theirs  是只采用对方的文件变更而忽略自己这一方的变更。</li>
+<li>Octopus 合并策略用于多条分支（大于等于三条）的合并，一般用于测试环境或预发布环境将多个开发分支修改的内容合并在一起。</li>
+</ul>
+<p>虽然Git的合并策略很多，并且部分合并策略的原理也很复杂，但一般我们在使用Git时不需要考虑这些问题， <strong>Git会帮助我们选择最适合的那个策略。</strong></p>
+<h2 id="appendix-1-section-7">四、一个例子</h2>
+<p>为了更好地理解Git的工作流程，这里举一个小例子。假设我们正在开发一个名为<code>HelloWorld</code>的项目，这个项目使用Git管理代码。同时在Github上，我们以<code>yourname</code>的账号建立一个叫做"HelloWorld"的远端存储库。我们需要实现添加代码并提交到远端存储库，以及创建分支和合并分支的操作。下面是具体步骤：</p>
+<p>首先，我们在工作目录下创建一个名为<code>HelloWorld</code>的文件夹，并在里面创建一个名为<code>hello.py</code>的文件。这个文件是项目的主要代码，内容是：</p>
+<pre><code class="language-python"># hello.py
+print("Hello, world!")
+</code></pre>
+<p>接下来，在我们的工作目录下执行<code>git init</code>命令，这样，Git就会在文件夹下创建一个名为<code>.git</code>的隐藏文件夹，这个文件夹是我们的本地仓库，它用来存储项目的所有版本信息。</p>
+<pre><code class="language-text">/home/HelloWorld $ git init
+git init
+Initialized empty Git repository in /home/HelloWorld/.git/
+
+/home/HelloWorld $ ls -a
+.  ..  .git  hello.py
+</code></pre>
+<p>然后，我们执行<code>git add hello.py</code>命令，这样，Git就会把hello.py文件添加到暂存区，暂存区是一个临时的区域，它用来存储我们准备提交的文件。</p>
+<p>接下来，我们需要执行<code>git commit -m "First commit"</code>命令，这样，Git就会把我们的暂存区的文件提交到本地仓库，并附上一条信息，表示这是我们的第一次提交。这时，我们的本地仓库就有了一个提交对象，它记录了我们的hello.py文件的内容，以及我们的用户名、邮箱、时间和信息。</p>
+<pre><code class="language-text">/home/HelloWorld $ git commit -m "First commit"
+[main (root-commit) cbc7607] First commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hello.py
+</code></pre>
+<p>然后，我们需要在GitHub上创建一个名为HelloWorld的远程仓库，这是一个网上的空间，它用来存储和分享我们的项目。我们需要复制我们的远程仓库的URL，例如 <code>https://github.com/yourname/HelloWorld.git</code> 。</p>
+<p>接下来，我们需要执行 <code>git remote add origin https://github.com/yourname/HelloWorld.git</code> 命令，这样，Git就会把我们的远程仓库的URL与一个 <strong>名为origin的别名</strong> 关联起来，这样，我们就可以用origin来代替我们的远程仓库的URL，方便我们的操作。</p>
+<p>然后，我们需要执行<code>git push origin main</code>命令。这样，Git就会把我们的本地仓库的main分支推送到我们的远程仓库的main分支，这时，我们的远程仓库就有了和我们的本地仓库一样的内容，我们的项目就成功地上传到了网上。</p>
+<blockquote>
+<p>注意，Github最开始的默认的分支名都为 master ，因此许多老教程里面会用master分支作为默认分支进行教学。2020年发生在美国的一系列社会冲突对开源社区也造成了一定的影响，从那时开始，微软公司使用main分支取代master分支作为默认分支。更多内容可以参考 <a href="https://pages.carm.cc/doc/branch-main.html" rel="noopener noreferrer" target="_blank">《为什么Git分支开始从“master”变为“main”了？ 》</a></p>
+</blockquote>
+<pre><code class="language-text">/home/HelloWorld $ git push -u orgin main  # `-u` 参数代表"set-upstream" ，建议带上
+Username for 'https://github.com': yourname
+Password for 'https://yourname@github.com':
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 229 bytes | 114.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/yourname/helloworld.git
+ * [new branch]      main -&gt; main
+Branch 'main' set up to track remote branch 'main' from 'orgin'.
+</code></pre>
+<p>接下来，我们想给项目添加一个新的功能，让它可以打印出我们的名字。我们不想直接修改我们的main分支，因为这样可能会影响我们的稳定版本，所以我们决定创建一个新的分支，叫做feature。我们需要执行<code>git branch feature</code>命令，这样，Git就会在我们的本地仓库中创建一个名为feature的分支，它指向我们的当前提交，也就是我们的第一次提交。</p>
+<p>然后，我们需要执行<code>git checkout feature</code>命令，这样，Git就会切换到我们的feature分支，这时，我们的工作目录和暂存区的内容也会变成我们的feature分支的内容，也就是我们的第一次提交的内容。</p>
+<pre><code class="language-text">/home/HelloWorld $ git checkout feature
+M       hello.py
+Switched to branch 'feature'
+</code></pre>
+<p>我们可以在我们的工作目录下修改我们的hello.py文件，添加如下代码：</p>
+<pre><code class="language-python"># hello.py
+print("Hello, world!")
+name = input("What is your name? ")
+print("Hello, " + name + "!")
+</code></pre>
+<p>接下来，我们需要执行<code>git add hello.py</code>命令，把我们修改后的文件添加到暂存区，然后执行<code>git commit -m "Add name feature"</code>命令，把我们的暂存区的文件提交到本地仓库，并附上一条信息，表示这是我们添加的新功能。这时，我们的本地仓库就有了一个新的提交对象，它记录了我们的修改后的文件的内容。我们的feature分支也会指向这个新的提交，而main分支仍然指向我们的第一次提交。</p>
+<pre><code class="language-text">/home/HelloWorld $  git commit -m "Add some feature"
+[feature 54ab6eb] Add some feature
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+</code></pre>
+<p>然后，我们需要执行<code>git push -u origin feature</code>命令，把本地仓库的feature分支推送到我们的远程仓库的feature分支，这时，我们的远程仓库就有了一个新的分支，它和我们的本地仓库的feature分支一样，包含了我们的新功能。</p>
+<pre><code class="language-text">/home/HelloWorld $ git remote add helloworld https://github.com/yourname/helloworld.git  # 远程仓库还需要再添加一次                                                    
+/home/HelloWorld $ git push -u origin feature  # `-u` 参数代表"set-upstream" ，建议带上
+Username for 'https://github.com': yourname
+Password for 'https://yourname@github.com':
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 296 bytes | 148.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/yourname/helloworld.git
+   cbc7607..54ab6eb  feature -&gt; feature
+Branch 'feature' set up to track remote branch 'feature' from 'helloworld'.
+</code></pre>
+<p>接下来，我们想把我们的新功能合并到我们的主线上，让我们的项目变得更完善。我们需要执行<code>git checkout main</code>命令，切换回我们的main分支，然后执行<code>git merge feature</code>命令，把我们的feature分支合并到我们的main分支。</p>
+<pre><code class="language-text">/home/HelloWorld $ git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'orgin/main'.
+/home/HelloWorld $ git merge feature
+Updating cbc7607..54ab6eb
+Fast-forward
+ hello.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+</code></pre>
+<p>这时，Git会自动创建一个新的提交对象，它记录了我们的两个分支的合并结果，以及我们的用户名、邮箱、时间和信息。这个提交对象有两个父节点，分别是我们的main分支和feature分支的最新提交。我们的main分支也会指向这个新的提交，而我们的feature分支仍然指向我们的第二次提交。</p>
+<p>然后，我们需要执行<code>git push origin main</code>命令，把我们的本地仓库的main分支推送到我们的远程仓库的main分支：</p>
+<pre><code class="language-text">/home/HelloWorld $ git push -u origin main
+Username for 'https://github.com': yourname
+Password for 'https://yourname@github.com':
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/yourname/helloworld.git
+   cbc7607..54ab6eb  main -&gt; main
+Branch 'main' set up to track remote branch 'main' from 'helloworld'.
+</code></pre>
+<p>这时，我们的远程仓库的main分支也会更新为我们的合并后的版本，我们的项目就完成了一个完整的开发和发布流程。</p>
+<h2 id="appendix-1-section-8">五、尾声</h2>
+<p>Git是一个开源的分布式版本控制系统，它可以有效、高速地处理从小到大的任何项目。Git的诞生与Linux内核的开发有关，Git的原理是基于一个简单的键值对数据库，Git的使用方法是通过一系列的指令在工作目录、暂存区和本地仓库之间移动文件和版本，Git的分支与合并功能是Git最强大的特点之一，Git与GitHub的关系是工具与平台的关系。Git与GitHub的结合，使得开源项目的开发和贡献变得更加便捷和高效。</p>
+
+    </article>
+    <nav class="appendix-pager" aria-label="附文翻页">
+      <button class="btn btn-secondary btn-small" type="button" data-go="overview">← 返回总览</button>
+      <span>附文1 / 附文5</span>
+      <button class="btn btn-primary btn-small" type="button" data-go="appendix-2">附文2 →</button>
+    </nav>
+  </div>
+</section>
+
+<section class="page appendix-page" data-page="appendix-2">
+  <div class="appendix-frame">
+    <header class="appendix-provenance">
+      <div>
+        <span class="appendix-number">附文2</span>
+        <div>
+          <strong>Tabby 与 VS Code 跳板机</strong>
+          <p>原稿 tabby_vscode_jumping_machine.md · CommonMark 原文渲染 · 15 张图片已镜像到本地</p>
+        </div>
+      </div>
+      <span class="appendix-source-hash" title="Markdown 原稿 SHA-256">ea44ac997fe8</span>
+    </header>
+    <article class="appendix-article" data-appendix="2" data-source-file="tabby_vscode_jumping_machine.md" data-source-sha256="ea44ac997fe89578efa9acdcb5f6be86d2575b626755920ac498458873a622b4">
+<h1 id="appendix-2-section-1">tabby和vscode配置跳板机登录</h1>
+<p>如题。</p>
+<!--more-->
+<p>这个问题源于实际需求：如下图，实验室的网络环境造成了内网和公网的隔离，其中计算任务都需要在内网主机1上运行。然而内网主机1不具有公网IP，一旦离开实验室的内网环境（例如断开WIFI回到宿舍），那么就无法访问主机1了。好在内网环境下有跳板机（或称之为gate节点），其拥有公网IP，意味着在实验室外也可以访问。因此，公网环境的PC若想访问内网环境下的主机1，需要以内网主机2为跳板机，先登录内网主机2，再从内网主机2登录主机1。</p>
+<p>然而，每次登录实验室服务器（内网主机1）都需要从内网主机2做跳转，这个过程要登录两次，实在太麻烦。有没有一种工具可以简化这个登陆的过程，实现自动化的跳转登录呢？</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20241101152412.png" decoding="async" height="403" loading="eager" src="assets/attachments/20241101152412.png" width="937"/></p>
+<p>经过一些资料收集和与同学的交流，大致了解到两种方法可以实现这一需求：①使用Tabby这款命令行工具进行登录，其内置了对跳板机登录的支持；②使用vscode的远程登陆功能，只不过需要进行一些额外的配置。下面我们将依次介绍这两种方法。</p>
+<h2 id="appendix-2-section-2">基于Tabby的跳板机登录方法</h2>
+<p>Tabby是一款开源的命令行工具（Github链接： <a href="https://github.com/Eugeny/tabby" rel="noopener noreferrer" target="_blank">https://github.com/Eugeny/tabby</a> ），其使用electron技术开发，因此颜值非常高（缺点是略微有点消耗性能，算是高颜值的代价）。在GitHub仓库的<a href="https://github.com/Eugeny/tabby/releases" rel="noopener noreferrer" target="_blank">release页面</a> 上提供了下载链接，可以选择适合自己系统版本的安装包进行下载和安装，安装之后的界面如下。</p>
+<p><img alt="tabby main window" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/67134b29d29ded1a8c27f6c3.png" decoding="async" height="600" loading="lazy" src="assets/attachments/67134b29d29ded1a8c27f6c3.png" width="800"/></p>
+<h3 id="appendix-2-section-3">配置跳板机登录</h3>
+<p>下面我们来创建连接。创建新连接配置的方法如下图所示，在设置页面的“Profiles&amp;connections”里面点击“+New”即可进入配置界面。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20241101160854.png" decoding="async" height="600" loading="lazy" src="assets/attachments/20241101160854.png" width="800"/></p>
+<p>在Tabby里面，创建需要经过跳板机登陆的远程连接，需要两步。假设我们的跳板机域名是<code>gate.example.com</code>，内网主机的IP地址为 <code>192.168.10.10</code>，下面我们首先进行跳板机的连接。</p>
+<p>如下图，在选择profile template这里，选择SSH connection。</p>
+<p><img alt="e8b7c12c6598ebe3fc37e3aa100bbba.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/e8b7c12c6598ebe3fc37e3aa100bbba.png" decoding="async" height="600" loading="lazy" src="assets/attachments/e8b7c12c6598ebe3fc37e3aa100bbba.png" width="800"/></p>
+<p>这里设置一个连接名称，简单易记即可。后面要用到。</p>
+<p><img alt="dcb21a43b1235b6f3608314a23c02d6.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/dcb21a43b1235b6f3608314a23c02d6.png" decoding="async" height="600" loading="lazy" src="assets/attachments/dcb21a43b1235b6f3608314a23c02d6.png" width="800"/></p>
+<p>这个界面继续往下滚动，可以看到更多的设置。在这里配置好跳板机的主机名，设置登陆密码，之后点击保存，即完成了跳板机的设置。可以在连接窗口中连接一下跳板机，测试是否配置成功。</p>
+<p><img alt="028d163a1aed9917f01475ce61907e9.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/028d163a1aed9917f01475ce61907e9.png" decoding="async" height="600" loading="lazy" src="assets/attachments/028d163a1aed9917f01475ce61907e9.png" width="800"/></p>
+<h3 id="appendix-2-section-4">配置内网主机登录</h3>
+<p>之后，再创建登录内网服务器的连接。</p>
+<p>我们依然在设置页面的“Profiles&amp;connections”里面点击“+New”，选择SSH连接为模板，进入配置界面。这里我们把新的连接命名为 <code>server host 1</code> ，以便与之前的连接做区分。</p>
+<p><img alt="c7750a6d94d72019f10fea209a4d4aa.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/c7750a6d94d72019f10fea209a4d4aa.png" decoding="async" height="600" loading="lazy" src="assets/attachments/c7750a6d94d72019f10fea209a4d4aa.png" width="800"/></p>
+<p>下面，我们配置内网服务器的IP等信息。如下图，首先在Connection方式里选择“Jump host”（跳板主机），并在Jump host栏里选择刚刚创建的gate主机。之后，按实际情况配置Host、Port、Username等信息，并设置登陆密码，如此我们就完成了配置。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20241101160634.png" decoding="async" height="600" loading="lazy" src="assets/attachments/20241101160634.png" width="800"/></p>
+<h3 id="appendix-2-section-5">实际使用</h3>
+<p>在“Profiles&amp;connections”列表里面选择刚刚配置的连接，点击三角符号即可启动连接。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20241101161244.png" decoding="async" height="608" loading="lazy" src="assets/attachments/20241101161244.png" width="809"/></p>
+<p>连接过程如下。首先，tabby会自动登录到跳板机，屏幕上输出下面这些信息：</p>
+<p><img alt="1730448911745.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/1730448911745.png" decoding="async" height="607" loading="lazy" src="assets/attachments/1730448911745.png" width="805"/></p>
+<p>随后，tabby会自动的完成从跳板机到内网主机的登录，屏幕输出如下所示：</p>
+<p><img alt="1730448988554.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/1730448988554.png" decoding="async" height="608" loading="lazy" src="assets/attachments/1730448988554.png" width="806"/></p>
+<p>tabby还支持通过Jump Host的SFTP传文件，如下图所示。这一功能非常方便，免去了ssh登录的两次scp拷贝文件的麻烦。</p>
+<p><img alt="1730449063191.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/1730449063191.png" decoding="async" height="600" loading="lazy" src="assets/attachments/1730449063191.png" width="800"/></p>
+<h2 id="appendix-2-section-6">基于vscode的跳板机配置</h2>
+<blockquote>
+<p>参考： <a href="https://zhuanlan.zhihu.com/p/103578899" rel="noopener noreferrer" target="_blank">《VSCode Remote ssh跳板机配置（windows平台）》 - shsjxzh的文章 - 知乎</a></p>
+</blockquote>
+<p>vscode自身并不支持远程连接，但是vscode插件市场提供了远程登陆的插件，可以帮助我们连接远程服务器（参考博客的往期文章 <a href="https://wz.anoms.top/2023/12/10/vscode%E9%85%8D%E7%BD%AE%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/?highlight=vscode" rel="noopener noreferrer" target="_blank">《VS Code配置远程服务器插件》</a>）。</p>
+<p>相比于tabby，vscode虽然也支持跳板机登录，但支持的并不是很直白。我们需要手动修改一些配置文件，才能实现跳板机登录。如下图，首先我们打开vscode远程登陆的配置文件。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20241101194026.png" decoding="async" height="584" loading="lazy" src="assets/attachments/20241101194026.png" width="1356"/></p>
+<p>打开以后，我们在文件里添加下面这些内容：</p>
+<pre><code class="language-configure">Host JumpMachine
+    # 跳板机的域名或ip地址
+    HostName gate.example.com
+    # 你跳板机的用户名
+    User yourname
+    # 跳板机登录端口 
+    Port 22
+
+Host TargetMachine
+    # 目标机的ip地址
+    HostName 192.168.10.10
+    # 你目标机的用户名
+    User yourname
+    # 目标机登录端口 
+    Port 22
+    ProxyCommand ssh -W %h:%p JumpMachine
+</code></pre>
+<p><img alt="1730463066749.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/1730463066749.png" decoding="async" height="363" loading="lazy" src="assets/attachments/1730463066749.png" width="473"/></p>
+<p>保存以后，点刷新，左侧远程连接的列表里面就会显示出JumpMachine、TargetMachine的信息。要连接时，点击TargetMachine即可实现跳板机连接内网主机。</p>
+<p><img alt="1730464318846.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/1730464318846.png" decoding="async" height="474" loading="lazy" src="assets/attachments/1730464318846.png" width="425"/></p>
+<p>以上。</p>
+
+    </article>
+    <nav class="appendix-pager" aria-label="附文翻页">
+      <button class="btn btn-secondary btn-small" type="button" data-go="appendix-1">← 附文1</button>
+      <span>附文2 / 附文5</span>
+      <button class="btn btn-primary btn-small" type="button" data-go="appendix-3">附文3 →</button>
+    </nav>
+  </div>
+</section>
+
+<section class="page appendix-page" data-page="appendix-3">
+  <div class="appendix-frame">
+    <header class="appendix-provenance">
+      <div>
+        <span class="appendix-number">附文3</span>
+        <div>
+          <strong>VS Code 缓存清理</strong>
+          <p>原稿 vscode-cache-diskspace-clean.md · CommonMark 原文渲染 · 0 张图片已镜像到本地</p>
+        </div>
+      </div>
+      <span class="appendix-source-hash" title="Markdown 原稿 SHA-256">e09ef2d1de36</span>
+    </header>
+    <article class="appendix-article" data-appendix="3" data-source-file="vscode-cache-diskspace-clean.md" data-source-sha256="e09ef2d1de362c3f531f617e8fe50b2ce934e988ca9391755e812fd9c33f28dd">
+<h1 id="appendix-3-section-1">VS Code缓存清理</h1>
+<p>C盘空间不够用了，查了一下占用C盘体积比较多的软件，发现vscode赫然在列。于是查了一下清理这一部分占用空间的方法。</p>
+<!--more-->
+<p>参考</p>
+<blockquote>
+<ul>
+<li><a href="https://blog.csdn.net/qazw9600/article/details/133788814" rel="noopener noreferrer" target="_blank">vscode - 环境准备 - 修改缓存路径</a></li>
+<li><a href="https://blog.csdn.net/weixin_44205779/article/details/132298257" rel="noopener noreferrer" target="_blank">Win11 C盘爆满 修改 数据和缓存的保存路径</a></li>
+<li><a href="https://www.cnblogs.com/vPYer/p/18253594" rel="noopener noreferrer" target="_blank">VSCode修改扩展和用户文件夹目录位置(Windows)</a></li>
+</ul>
+</blockquote>
+<h2 id="appendix-3-section-2">缓存文件的默认路径</h2>
+<h3 id="appendix-3-section-3">代码智能感知系统缓存</h3>
+<p>Windows上的默认缓存路径为</p>
+<pre><code>%LocalAppData%/Microsoft/vscode-cpptools
+</code></pre>
+<p>例如</p>
+<pre><code>C:\Users\[用户名]\AppData\Local\Microsoft\vscode-cpptools
+</code></pre>
+<p>Linux 上为</p>
+<pre><code>$XDG_CACHE_HOME/vscode-cpptools/
+</code></pre>
+<p>(若未定义 <code>XDG_CACHE_HOME</code> ，则为 <code>$HOME/.cache/vscode-cpptools/</code>)，</p>
+<p>Mac 上为</p>
+<pre><code>$HOME/Library/Caches/vscode-cpptools/`
+</code></pre>
+<p>如果未指定路径或指定的路径无效，则使用默认路径。</p>
+<h3 id="appendix-3-section-4">插件和用户数据缓存</h3>
+<ul>
+<li>插件缓存：<code>C:\Users\[用户名]\.vscode\extensions</code></li>
+<li>用户缓存：<code>C:\Users\[用户名]\AppData\Roaming\Code</code></li>
+</ul>
+<h2 id="appendix-3-section-5">通过创建软链接的方法清理磁盘空间</h2>
+<p>这个方法的原理很简单，就是把原本在C盘目录下的文件夹移动到另一个磁盘当中，这样C盘的空间就空出来的。但是vscode下一次启动时还是会去相同的目录下寻找这些文件，怎么办呢？所以我们再在原来的位置创建一个软链接，并让这个软链接指向新的位置，这样vscode就以为那些文件还在原来的地方。</p>
+<p>在讲述具体方法之前，先来辨析一下概念：  <strong>软链接/符号链接（Linux &amp; Windows）</strong>  vs  <strong>快捷方式（Windows）</strong> ：</p>
+<h3 id="appendix-3-section-6">什么是软链接/符号链接</h3>
+<h4 id="appendix-3-section-7">软链接/符号链接（Linux &amp; Windows）</h4>
+<ul>
+<li><strong>定义</strong>：软链接或符号链接是一种特殊的文件类型，它包含一个指向另一个文件或目录的路径。这个路径可以是相对的也可以是绝对的。</li>
+<li><strong>特点</strong>：是一个文件系统级别的指针，<strong>操作系统在访问时会自动解析并跳转到目标位置</strong>。它可以在命令行工具和文件系统操作中透明地工作。</li>
+<li>创建方式：
+<ul>
+<li>Linux上为 <code>ln -s &lt;target&gt; &lt;link&gt;</code> ，其中<code>&lt;target&gt;</code> 是目标位置，<code>&lt;link&gt;</code>是要创建软链接文件的位置。</li>
+<li>Windows上为 <code>mklink /D &lt;link&gt; &lt;target&gt;</code> ，其中<code>&lt;target&gt;</code> 是目标位置，<code>&lt;link&gt;</code>是要创建软链接文件的位置。注意<code>mklink</code>和<code>ln -s</code> 的两个输入参数的先后顺序是相反的，使用时应当注意辨别。另外，这个指令需要管理员权限，可以通过按下win+X按钮→“命令提示符（管理员）”进入管理员模式下的命令行窗口</li>
+</ul>
+</li>
+</ul>
+<h4 id="appendix-3-section-8">快捷方式（Windows）</h4>
+<ul>
+<li><strong>定义</strong>：快捷方式是Windows操作系统特有的机制，用于创建指向程序、文件或文件夹的链接。它本质上是一个包含目标对象位置信息的特殊文件。</li>
+<li><strong>特点</strong>：快捷方式图标通常有一个小箭头标志，表明它是一个链接。和软链接一样，如果目标被删除或移动，快捷方式将失效。需要注意的是，快捷方式是一个特殊的文件（<code>.lnk</code>），包含指向目标文件或目录的信息，<strong>但它不会被文件系统直接解析为实际路径</strong>。应用程序和命令行工具需要显式支持才能正确处理快捷方式。</li>
+<li>创建方式：鼠标右键→创建快捷方式。</li>
+</ul>
+<h3 id="appendix-3-section-9">具体做法</h3>
+<p>大致思路为：①把C盘目录下的几个缓存文件夹移动到另一个剩余空间比较大的磁盘中（例如H盘）；②使用<code>mklink</code>指令在原先的位置创建符号链接。</p>
+<p>下面是一个指令示范（仅作为参考，实际使用时需要将下面的路径改为读者电脑上的实际路径）</p>
+<pre><code class="language-sh">cd C:\Users\ab124\ # 切换到用户主文件夹
+copy .vscode H:\.vscode # 移动缓存目录到新磁盘
+move .vscode .vscode-old #保留一份备份，为了防止复制时出错
+mklink /d .vscode H:\.vscode # 创建符号链接
+
+cd C:\Users\ab124\AppData\Roaming # 切换到用户缓存文件夹
+copy Code H:\ab124\AppData\Roaming\Code  # 移动缓存目录到新磁盘
+move Code Code-old #保留一份备份，为了防止复制时出错
+mklink /d Code H:\ab124\AppData\Roaming\Code # 创建符号链接
+
+## 下面启动vscode，测试上述的更改是否正常生效。
+## 如果vscode正常打开无报错，说明上述更改成功
+## 此时，关闭vscode，清理一下上面的备份
+cd C:\Users\ab124\
+del .vscode-old 
+cd C:\Users\ab124\AppData\Roaming 
+del Code-old
+</code></pre>
+<p>以上。</p>
+
+    </article>
+    <nav class="appendix-pager" aria-label="附文翻页">
+      <button class="btn btn-secondary btn-small" type="button" data-go="appendix-2">← 附文2</button>
+      <span>附文3 / 附文5</span>
+      <button class="btn btn-primary btn-small" type="button" data-go="appendix-4">附文4 →</button>
+    </nav>
+  </div>
+</section>
+
+<section class="page appendix-page" data-page="appendix-4">
+  <div class="appendix-frame">
+    <header class="appendix-provenance">
+      <div>
+        <span class="appendix-number">附文4</span>
+        <div>
+          <strong>VS Code 远程服务器</strong>
+          <p>原稿 vscode配置远程服务器.md · CommonMark 原文渲染 · 17 张图片已镜像到本地</p>
+        </div>
+      </div>
+      <span class="appendix-source-hash" title="Markdown 原稿 SHA-256">e81f1792c7d9</span>
+    </header>
+    <article class="appendix-article" data-appendix="4" data-source-file="vscode配置远程服务器.md" data-source-sha256="e81f1792c7d9ac57e2821879cd88e7c714898515fc95c81242849d8aa928a5ba">
+<h1 id="appendix-4-section-1">VS Code配置远程服务器插件</h1>
+<p>本文介绍了vscode代码编辑器配置远程服务器插件的方法。</p>
+<!--more-->
+<h2 id="appendix-4-section-2">零、背景</h2>
+<p>Visual Studio Code（简称vscode）是微软开发的一款极其强大的代码编辑器，其前身是微软团队为Azure云服务设计的web端代码编辑器 <a href="https://microsoft.github.io/monaco-editor/" rel="noopener noreferrer" target="_blank">monaco editor</a>  。vscode底层采用typescript语言编写，使用electron框架进行用户界面渲染。其速度快，跨平台能力强大，最重要的是由于其底层开发语言是web开发中常用的typescript，vscode对web开发和远程开发都有很好的支持。vscode支持windows、macOS、Linux三大主流桌面端操作系统。</p>
+<p>在实验室的科研环境中，常见的一种场景是在远程服务器上运行代码。一种方法是在本地编写好代码后上传到服务器并运行，但这样相当麻烦。另一种方法则是使用代码编辑器的远程开发能力。</p>
+<p>常见的代码编辑器如pycharm、visual studio、eclipse等都支持在远程设备上进行开发。然而这些编辑器要么需要付费订阅，要么并不是“通用”编辑器，例如专职开发.NET/C++的visual studio和专职开发java的eclipse对于实验室的日常科研任务（aka. 写python、R、matlab、shell等轻量化脚本语言）来说显得过于笨重。因此，轻巧且开源免费又支持远程开发的vscode就这样进入了我们的视野。</p>
+<h2 id="appendix-4-section-3">一、准备工作</h2>
+<p>1、vscode的安装：从<a href="https://code.visualstudio.com/Download" rel="noopener noreferrer" target="_blank">vscode官网</a> 下载适合自己系统的安装包，然后点击安装既可。
+2、所需插件安装：打开vscode后，点击左侧插件市场，搜索插件名称并安装既可（如下图）。建议安装的插件有三个：</p>
+<ul>
+<li>Remote - SSH</li>
+<li>Remote - SSH: Editing Configuration Files</li>
+<li>Remote Explorer</li>
+</ul>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210213115.png" decoding="async" height="793" loading="eager" src="assets/attachments/20231210213115.png" width="1804"/></p>
+<p>一般来说，安装完第一个插件（Remote - SSH）以后，另外两个插件也会自动安装。安装成功后，在本地已安装扩展列表中可以看到这几个插件，如下所示。</p>
+<p><img alt="5dd6bf333ff4682df5cac411a532dac.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/5dd6bf333ff4682df5cac411a532dac.png" decoding="async" height="700" loading="lazy" src="assets/attachments/5dd6bf333ff4682df5cac411a532dac.png" width="403"/></p>
+<h2 id="appendix-4-section-4">二、远程服务器配置与登录</h2>
+<h3 id="appendix-4-section-5">（一）ssh登录配置</h3>
+<p>如果之前已经配置过与服务器间的ssh登录，则可跳过这一小节。</p>
+<p>这一步需要满足两个要求：</p>
+<ol>
+<li>远程服务器上安装了<code>sshd</code> 服务。（一般的实验室服务器都会装，所以基本上不用管）</li>
+<li>本地电脑上安装了<code>ssh</code>服务。（一般来说，Windows10/11系统都自带了<code>ssh</code>服务；macOS和Linux基本都自带了<code>ssh</code>）</li>
+</ol>
+<ul>
+<li>如果不确定的话可以打开命令行软件（windows prompt/powerShell/terminal/...），输入 <code>ssh</code> 这个指令，如果能输出类似于下图的usage信息，则说明<code>ssh</code>已安装。</li>
+<li>如果windows系统的电脑上没有<code>ssh</code> ，可以参考以下教程安装<code>ssh</code>:
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/549810556" rel="noopener noreferrer" target="_blank">Windows7安装OpenSSH服务的步骤详解（亲测有效） - 华赛云的文章 - 知乎</a></li>
+<li><a href="https://learn.microsoft.com/zh-cn/windows-server/administration/openssh/openssh_install_firstuse?tabs=gui" rel="noopener noreferrer" target="_blank">适用于windows的OpenSSH入门 - 微软官方文档</a></li>
+</ul>
+</li>
+</ul>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210215758.png" decoding="async" height="166" loading="lazy" src="assets/attachments/20231210215758.png" width="782"/></p>
+<p>若要从当前电脑登录远程服务器，需要打开“终端”（或另一个 SSH 应用），然后键入：</p>
+<p><code>ssh username@IP address</code></p>
+<p>例如，如果用户名称为 steve，远程服务器的 IP 地址为 10.1.2.3，可以在另一台电脑上打开“终端”并键入：</p>
+<p><code>ssh steve@10.1.2.3</code></p>
+<p>一般来说，这时程序会提示输入登陆密码。输入的登陆密码是不可见的（也就是说，屏幕上不会有任何密码字符显示，即使密码已经输入）。当输入的密码是正确时，按下回车键，就可以看到成功登录远程服务器的提示了，如下图所示。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210221411.png" decoding="async" height="482" loading="lazy" src="assets/attachments/20231210221411.png" width="850"/></p>
+<p>除此之外，还可以在服务器上配置免密登录，省去每次登录都要输入密码的麻烦。免密登录的方法可以参考这篇文章： <a href="https://wz.anoms.top/2023/02/13/linux%E5%AE%A2%E6%88%B7%E6%9C%BA%E5%92%8C%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B9%8B%E9%97%B4%E9%85%8D%E7%BD%AE%E5%85%8D%E5%AF%86%E7%99%BB%E5%BD%95%EF%BC%88ssh%EF%BC%89/" rel="noopener noreferrer" target="_blank">《Linux客户机和服务器之间配置免密登录》</a> 。</p>
+<h3 id="appendix-4-section-6">（二）vscode远程登陆插件配置</h3>
+<p>接下来，我们配置vscode上的远程登陆插件。</p>
+<p>如下图，在安装完"Remote - SSH"插件以后，vscode左侧栏会出现一个远程资源浏览器的图标，这个图标将用于连接远程服务器。现在，我们点击这个图标，在 REMOTE EXPLORER 里面选择“Remotes (Tunnels/SSH)” 选项，从而切换到SSH登录模式。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210214258.png" decoding="async" height="373" loading="lazy" src="assets/attachments/20231210214258.png" width="443"/></p>
+<p>切换完的界面如下。由于此时我们没有添加任何远程服务器，左侧面板中远程服务器的列表是空的。现在点击左侧面板 <code>&gt; REMOTES (TUNNELS/SSH) &gt; SSH</code>  右边的加号“+”，会弹出一个对话框，要求输入登录远程服务器的ssh指令</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210214619.png" decoding="async" height="757" loading="lazy" src="assets/attachments/20231210214619.png" width="1548"/></p>
+<p>在这里输入登录服务器的指令，包括用户名和服务器IP地址，如下。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210214942.png" decoding="async" height="137" loading="lazy" src="assets/attachments/20231210214942.png" width="769"/></p>
+<p>随后，vscode会要求用户作出选择，选择更新哪一个ssh配置文件。我们选第一个就好。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210215030.png" decoding="async" height="195" loading="lazy" src="assets/attachments/20231210215030.png" width="782"/></p>
+<p>这样就完成了配置。此时再看左侧的远程服务器资源管理面板，可以看到我们刚刚添加的服务器。如下图所示，此时如果我们想要连接到这台服务器上进行工作，直接点击服务器名称右侧的箭头符号“→”既可。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210215055.png" decoding="async" height="361" loading="lazy" src="assets/attachments/20231210215055.png" width="450"/></p>
+<p>第一次登录需要的时间可能会有点长，因为vscode会在服务器端安装一些资源，用来支持与本地客户端的通信（所有资源加在一起大约175M左右）。之后，vscode会弹出一个界面，要求选择一个文件夹作为工作目录，如下图所示。这里按照实际工作中的需求选择就行。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210215144.png" decoding="async" height="1020" loading="lazy" src="assets/attachments/20231210215144.png" width="1920"/></p>
+<p>有可能还会弹出下图这种提示，询问是否信任文件作者。服务器上能被我们访问到的基本都是我们自己的文件，这里选择信任（“Yes, I trust the authors”）既可。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210215201.png" decoding="async" height="511" loading="lazy" src="assets/attachments/20231210215201.png" width="669"/></p>
+<p>在这以后，我们就可以愉快的码字了。如下图，这里打开的是一个服务器端的文件，但是实际编辑体验就像本地文件一样。在vscode左侧还可以清晰的看到文件列表，从而高效的管理文件。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210215257.png" decoding="async" height="1020" loading="lazy" src="assets/attachments/20231210215257.png" width="1920"/></p>
+<p>值得一提的是，在左边的文件列表上点击右键，可以像在本地一样进行文件管理；此外还可以选择多个文件然后批量下载。</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210225424.png" decoding="async" height="542" loading="lazy" src="assets/attachments/20231210225424.png" width="426"/></p>
+<h2 id="appendix-4-section-7">三、远程服务器上的插件推荐</h2>
+<p>vscode不仅支持在本地安装插件，还支持在远程服务器上安装插件。这里介绍一些比较推荐的插件组合。</p>
+<p>如下图，因为题主日常工作以Python语言和R语言为主，因此在远程服务器上安装的开发与调试插件有下面这几个：Pylance、Python、R、R Debugger。除此之外，日常工作中会产生一些svg格式的图片，因此安装了SVG插件，以方便直接浏览图片。（对于pdf格式的图片，vscode也提供了<code>vscode-pdf</code>插件用于文件预览，不过和SVG插件不同，<code>vscode-pdf</code>插件需要安装在本地客户端）</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210225216.png" decoding="async" height="679" loading="lazy" src="assets/attachments/20231210225216.png" width="385"/></p>
+<p>下面展示一下使用python插件运行代码的效果（代码窗口右侧有个小箭头“▷”，点击这个小箭头按钮就能一键运行代码）</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210224533.png" decoding="async" height="980" loading="lazy" src="assets/attachments/20231210224533.png" width="1486"/></p>
+<p>vscode支持的编程语言还有很多，例如matlab、fortran等。这些编程语言都有对应的插件（如下图），这为我们在远程服务器上编写软件会带来很大的方便。</p>
+<p>最重要的是，这些都是免费且开源的！</p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210225845.png" decoding="async" height="794" loading="lazy" src="assets/attachments/20231210225845.png" width="1359"/></p>
+<p><img alt="image.png" data-original-src="https://wzblog-1311469384.cos.ap-shanghai.myqcloud.com/wzblog/20231210230108.png" decoding="async" height="767" loading="lazy" src="assets/attachments/20231210230108.png" width="1302"/></p>
+<p>以上。</p>
+
+    </article>
+    <nav class="appendix-pager" aria-label="附文翻页">
+      <button class="btn btn-secondary btn-small" type="button" data-go="appendix-3">← 附文3</button>
+      <span>附文4 / 附文5</span>
+      <button class="btn btn-primary btn-small" type="button" data-go="appendix-5">附文5 →</button>
+    </nav>
+  </div>
+</section>
+
+<section class="page appendix-page" data-page="appendix-5">
+  <div class="appendix-frame">
+    <header class="appendix-provenance">
+      <div>
+        <span class="appendix-number">附文5</span>
+        <div>
+          <strong>服务器作业管理系统</strong>
+          <p>原稿 服务器作业管理系统.md · CommonMark 原文渲染 · 0 张图片已镜像到本地</p>
+        </div>
+      </div>
+      <span class="appendix-source-hash" title="Markdown 原稿 SHA-256">c0ea52f0a770</span>
+    </header>
+    <article class="appendix-article" data-appendix="5" data-source-file="服务器作业管理系统.md" data-source-sha256="c0ea52f0a7705d68ffda6118ad76b6de4c4c9e96cbfd82c2ac85cf692444c993">
+<h1 id="appendix-5-section-1">常见服务器作业管理系统</h1>
+<p>如题。本文是对几种服务器作业管理系统的简要介绍。</p>
+<!--more-->
+<h2 id="appendix-5-section-2">一、在Linux高性能服务器集群上，常用的作业管理系统有哪些</h2>
+<p>在Linux高性能服务器集群上，常用的作业管理系统包括：</p>
+<ol>
+<li>PBS（Portable Batch System）：PBS最初由NASA的Ames研究中心开发，为了提供一个能满足异构计算网络需要的软件包，特别是满足高性能计算的需要。它力求提供对批处理的初始化和调度执行的控制，允许作业在不同主机间的路由。</li>
+<li>LSF（Load Sharing Facility）：LSF是一个集群环境和高性能计算环境中作业调度和集群负载均衡的管理平台。它允许用户从单个节点提交和管理集群环境中的作业，支持跨多个节点和处理器分配作业，并提供丰富的调度和负载均衡功能。</li>
+<li>Condor：Condor是由威斯康星大学麦迪逊分校开发的分布式系统软件，用于管理高性能计算机集群 中的工作负载。它允许用户在集群中的多个节点上提交和管理作业，并支持复杂的调度策略，包括优先级调度、抢占式调度和基于策略的调度。</li>
+<li>SGE（Sun Grid Engine）：SGE是Sun Microsystems开发的一个开源集群管理系统，用于在高性能计算环境中进行作业调度和集群管理。它支持跨多个节点和处理器分配作业，并提供丰富的调度和负载均衡功能。</li>
+<li>Slurm：Slurm是一个免费、开源、容错的集群管理系统和作业调度器，适用于大型和小型Linux集群。Slurm不需要数据库配置即可实现高伸缩性，并且可以方便地在现有系统上安装。</li>
+</ol>
+<p>这些作业管理系统各有特点和优势，可以根据具体需求选择适合的系统来管理Linux高性能服务器集群 上的作业。</p>
+<h2 id="appendix-5-section-3">二、 除了这些作业管理系统以外，还有没有别的作业管理系统呢</h2>
+<p>除了上述提到的作业管理系统，还有一些其他的作业管理系统可供选择，例如：</p>
+<ol>
+<li>Torque：Torque是一个基于PBS（Portable Batch System）的开源作业管理系统，适用于Linux集群环境。它提供了强大的作业调度和集群管理功能，支持跨多个节点和处理器分配作业，并具有可扩展性和灵活性。</li>
+<li>Moab Cluster Suite：Moab Cluster Suite是一个功能强大的作业管理系统，适用于各种高性能计 算环境，包括Linux集群。它提供了丰富的调度和负载均衡功能，支持复杂的作业管理需求，并具有易 于使用的界面和可扩展性。</li>
+</ol>
+<p>这些作业管理系统在功能和特点上可能有所不同，可以根据具体的需求和集群环境选择适合的系统来管理作业。</p>
+<h2 id="appendix-5-section-4">三、各个作业系统如何查询计算节点的状态</h2>
+<p>各个作业系统查询计算节点状态的指令如下：</p>
+<ul>
+<li>PBS：   <code>pbsnodes</code></li>
+<li>LSF：   <code>bhosts</code></li>
+<li>slurm： <code>sinfo -N -l</code></li>
+</ul>
+<p>以slurm系统为例，使用<code>sinfo -N -l</code>指令可以详细的列出所有计算节点的状态（如下），从而便于用户选择计算任务的执行节点</p>
+<pre><code class="language-text">(base) user@server:~$ sinfo -N -l
+Sun Dec 17 18:00:23 2023
+NODELIST      NODES  PARTITION       STATE CPUS    S:C:T MEMORY TMP_DISK WEIGHT AVAIL_FE REASON
+gnode001          1        hpc   allocated   24   2:12:1 257252        0      1   (null) none
+gnode001          1  prj-ocean   allocated   24   2:12:1 257252        0      1   (null) none
+gnode002          1        hpc   allocated   24   2:12:1 257252        0      1   (null) none
+gnode002          1  prj-ocean   allocated   24   2:12:1 257252        0      1   (null) none
+gnode003          1        hpc   allocated   24   2:12:1 257252        0      1   (null) none
+gnode003          1  prj-ocean   allocated   24   2:12:1 257252        0      1   (null) none
+gnode004          1        hpc   allocated   24   2:12:1 257252        0      1   (null) none
+gnode004          1  prj-ocean   allocated   24   2:12:1 257252        0      1   (null) none
+gnode005          1        hpc   allocated   24   2:12:1 257252        0      1   (null) none
+gnode005          1  prj-ocean   allocated   24   2:12:1 257252        0      1   (null) none
+gnode006          1        hpc   allocated   24   2:12:1 257252        0      1   (null) none
+gnode006          1  prj-ocean   allocated   24   2:12:1 257252        0      1   (null) none
+gnode007          1        hpc   allocated   24   2:12:1 257252        0      1   (null) none
+gnode007          1  prj-ocean   allocated   24   2:12:1 257252        0      1   (null) none
+gnode008          1    zelixir       mixed   48   2:12:2 320904        0      1   (null) none
+gnode008          1        gpu       mixed   48   2:12:2 320904        0      1   (null) none
+gnode008          1 lowzelixir       mixed   48   2:12:2 320904        0      1   (null) none
+gnode008          1  prj-ocean       mixed   48   2:12:2 320904        0      1   (null) none
+mnode019          1    mqueue*        idle   48    8:6:1  64000        0      1   (null) none
+</code></pre>
+<p>另外，还有一个指令， <code>free -h</code> ，是查看当前服务器的内存使用状态的，有时候内存用完了，运行代码也会很卡</p>
+<hr/>
+<p>另外参考这些文章：</p>
+<p><a href="https://www.cnblogs.com/bio-mary/p/13500255.html" rel="noopener noreferrer" target="_blank">PBS LSF 作业管理系统 SLURM 资源管理系统</a>
+<a href="https://www.jianshu.com/p/2f6c799ca147" rel="noopener noreferrer" target="_blank">PBS 作业管理系统</a>
+<a href="https://www.jianshu.com/p/601ca9f33b31" rel="noopener noreferrer" target="_blank">LSF 作业管理系统</a>
+<a href="https://www.jianshu.com/p/e560b19dbd3e" rel="noopener noreferrer" target="_blank">SLURM 资源管理系统</a>
+<a href="https://zhuanlan.zhihu.com/p/500313444" rel="noopener noreferrer" target="_blank">PBS作业调度详解 - 宝禄计算的文章 - 知乎</a>
+<a href="https://blog.csdn.net/charlee44/article/details/104018595" rel="noopener noreferrer" target="_blank">高通量计算框架HTCondor(一)——概述</a></p>
+
+    </article>
+    <nav class="appendix-pager" aria-label="附文翻页">
+      <button class="btn btn-secondary btn-small" type="button" data-go="appendix-4">← 附文4</button>
+      <span>附文5 / 附文5</span>
+      <button class="btn btn-primary btn-small" type="button" data-go="overview">返回总览 →</button>
+    </nav>
+  </div>
+</section>
+      </div>
+
+      <footer class="site-footer">
+        <div>
+          <strong>试学演示站</strong>
+          <p>为 Datawhale Easy-Vibe Stage 1「AI 编程入门与工具上手」共建任务整理。附文1至附文5按随附 Markdown 原稿渲染；实际软件版本、界面与网络策略会变化，提交前请用本机复现结果更新。</p>
+        </div>
+        <p>内容依据：公开选题说明、示例科研网站、来函 PDF、技术博客归档与随附技术文稿。未收录归档中的日记、账号、密钥及其他无关内容。</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <script src="js/app.js"></script>
+</body>
+</html>
